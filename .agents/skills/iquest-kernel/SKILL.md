@@ -18,4 +18,6 @@ description: 为 IQuest Kernel Competition 查找 NVIDIA H20 上的 CUDA C++、T
 - 查显存带宽、L2、occupancy、SM90 和 TMA/WGMMA 时读 [H20 规格](references/h20.md)。
 - 查计时、得分、工具链与提交限制时读 [初赛规则与 FAQ 摘要](references/competition.md)。
 
+需要已有实现、PR 改动或测量记录时，跟随算子页末尾的「优化案例」。先比对上游的 shape、精度、硬件和软件版本，再选一条适合当前瓶颈的做法。
+
 选出一个与实际 shape 相符的起点，再针对浪费最大的访存、launch 或低并行度做改动。用完整正确性要求和逐用例耗时验证，核对引入的上游代码许可、目标架构和 API 版本。把上游实测配置与 H20 待测配置分别标明。

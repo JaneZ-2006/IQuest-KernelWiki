@@ -23,3 +23,7 @@
 - CUDA C++ · 从 DeepGEMM 的 `sm90_fp8_paged_mqa_logits` 查分块打分。DeepSelect 用于研究 Top-k 分层选择，按题面自己实现选择部分。 [DeepGEMM attention API](https://github.com/deepseek-ai/DeepGEMM/blob/main/csrc/apis/attention.hpp) · [DeepSelect](https://github.com/deepseek-ai/DeepSelect)
 - Triton · 参考 fused attention 的 score tile 与 mask。局部选择用基本的比较、交换和 gather 实现，全局 merge 可单独 launch。 [Triton Fused Attention](https://triton-lang.org/main/getting-started/tutorials/06-fused-attention.html)
 - CuTe DSL · 从 Hopper FMHA 只取 QK 的 tile、copy 和 accumulator layout；按题面实现 score 归约、候选选择和输出 gather。 [CUTLASS Hopper FMHA](https://github.com/NVIDIA/cutlass/blob/v4.3.5/examples/python/CuTeDSL/hopper/fmha.py)
+
+## 优化案例
+
+按改动、上游实现和 H20 试法查阅 [优化案例](cases/isa-indexer.md)。

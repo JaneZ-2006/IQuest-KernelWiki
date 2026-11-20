@@ -25,3 +25,7 @@
 - CUDA C++ · DeepGEMM 的 SM90 FP8 grouped GEMM 展示 scale 与输入布局，CUTLASS Hopper grouped GEMM 展示跨 expert 的 tile 调度。 [DeepGEMM](https://github.com/deepseek-ai/DeepGEMM) · [CUTLASS Hopper Grouped GEMM](https://github.com/NVIDIA/cutlass/tree/main/examples/57_hopper_grouped_gemm)
 - Triton · vLLM 的 TritonExperts 适合查看 route padding、两段 GEMM 和 SwiGLU/量化融合。按比赛接口实现所需阶段。 [vLLM Triton MoE](https://github.com/vllm-project/vllm/blob/main/vllm/model_executor/layers/fused_moe/experts/triton_moe.py)
 - CuTe DSL · 从 Hopper grouped GEMM 读 expert tile 映射，从 Hopper dense FP8 样例读 SM90 MMA/epilogue。两个 Hopper 样例来自上游 main。移植时按比赛镜像 4.3.5 核对 API，并保持题面的 scale 粒度。 [Hopper Grouped GEMM](https://github.com/NVIDIA/cutlass/blob/main/examples/python/CuTeDSL/cute/hopper/kernel/grouped_gemm/grouped_gemm.py) · [Hopper Dense FP8 GEMM](https://github.com/NVIDIA/cutlass/blob/main/examples/python/CuTeDSL/cute/hopper/kernel/dense_gemm/dense_gemm_fp8_2xacc.py) · [CUTLASS 4.3.5](https://github.com/NVIDIA/cutlass/tree/v4.3.5/examples/python/CuTeDSL)
+
+## 优化案例
+
+按改动、上游实现和 H20 试法查阅 [优化案例](cases/fp8-moe.md)。
