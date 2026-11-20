@@ -20,3 +20,7 @@
 - CUDA C++ · 查 PyTorch 的对齐向量搬运，再将三输入两输出接到同一循环。 [PyTorch MemoryAccess.cuh](https://github.com/pytorch/pytorch/blob/main/aten/src/ATen/native/cuda/MemoryAccess.cuh)
 - Triton · Liger 的 SwiGLU backward 展示单个 program 复用 gate 中间值。检查上游复用输入内存的约定与比赛输出接口。 [Liger SwiGLU](https://github.com/linkedin/Liger-Kernel/blob/main/src/liger_kernel/ops/swiglu.py)
 - CuTe DSL · Elementwise apply 展示 contiguous tiled copy。用 4.3.5 可用的数学 intrinsic，并确保两个输出 layout 符合题意。 [CUTLASS Elementwise Apply](https://github.com/NVIDIA/cutlass/blob/v4.3.5/examples/python/CuTeDSL/ampere/elementwise_apply.py)
+
+## 优化案例
+
+按改动、上游实现和 H20 试法查阅 [优化案例](cases/swiglu-backward.md)。
