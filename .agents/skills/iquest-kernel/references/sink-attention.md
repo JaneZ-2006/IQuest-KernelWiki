@@ -15,4 +15,4 @@ GPT-OSS 的公开变体给每个 Q head 一个额外 sink logit，虚拟 token �
 
 - CUDA C++ · 从 FlashAttention-3 Hopper 主循环复用 QK/PV 流水，再把 sink 加入 softmax 更新。 [FlashAttention Hopper](https://github.com/Dao-AILab/flash-attention/tree/main/hopper)
 - Triton · GPT-OSS 已有 learned sink，Triton 教程可单查 online softmax 与 causal tile 划分。 [GPT-OSS attention](https://github.com/openai/gpt-oss/blob/main/gpt_oss/triton/attention.py) · [Triton Fused Attention](https://triton-lang.org/main/getting-started/tutorials/06-fused-attention.html)
-- CuTe DSL · Hopper FMHA 示例适合查看 copy/MMA pipeline，sink 更新移植到 softmax 状态或最终合并。 [CUTLASS Hopper FMHA](https://github.com/NVIDIA/cutlass/blob/main/examples/python/CuTeDSL/cute/hopper/kernel/attention/fmha.py)
+- CuTe DSL · Hopper FMHA 示例适合查看 copy/MMA pipeline，sink 更新移植到 softmax 状态或最终合并。 [CUTLASS Hopper FMHA](https://github.com/NVIDIA/cutlass/blob/v4.3.5/examples/python/CuTeDSL/hopper/fmha.py)

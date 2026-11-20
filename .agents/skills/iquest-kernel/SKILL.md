@@ -12,6 +12,8 @@ description: 为 IQuest Kernel Competition 查找 NVIDIA H20 上的 CUDA C++、T
 | SwiGLU backward / SiLU gradient / fused pointwise | [SwiGLU backward](references/swiglu-backward.md) |
 | Sink attention / learnable sink / online softmax | [Sink attention](references/sink-attention.md) |
 | Batch-invariant GQA / fixed split-KV / deterministic attention | [Batch-invariant GQA](references/batch-invariant-gqa.md) |
+| ISA indexer / sparse attention / score / top-k | [ISA indexer](references/isa-indexer.md) |
+| FP8 MoE / routing / quantization / grouped GEMM | [FP8 MoE](references/fp8-moe.md) |
 
 - 查显存带宽、L2、occupancy、SM90 和 TMA/WGMMA 时读 [H20 规格](references/h20.md)。
 - 查计时、得分、工具链与提交限制时读 [初赛规则与 FAQ 摘要](references/competition.md)。

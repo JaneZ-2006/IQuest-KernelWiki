@@ -19,4 +19,4 @@
 
 - CUDA C++ · FlashInfer 的 deterministic attention 以固定 split size 为选项，FlashAttention #2360 提供 SM90 paged 搬运实例。 [SGLang deterministic 实现说明](https://github.com/lm-sys/lm-sys.github.io/blob/main/blog/2025-09-22-sglang-deterministic.md) · [FlashAttention #2360](https://github.com/Dao-AILab/flash-attention/pull/2360)
 - Triton · 从 SGLang Triton backend 查 deterministic 路径和固定 decode split，保持 key tile 与归约参数独立于 batch 组成。 [SGLang Triton backend](https://github.com/sgl-project/sglang/blob/main/python/sglang/srt/layers/attention/triton_backend.py)
-- CuTe DSL · Hopper FMHA 提供基本布局与片内流水。参考 FlashAttention #2145 查看 SM90 pack-GQA 对 mask 广播的处理，另按题面固定归约树。 [CUTLASS Hopper FMHA](https://github.com/NVIDIA/cutlass/blob/main/examples/python/CuTeDSL/cute/hopper/kernel/attention/fmha.py) · [FlashAttention #2145](https://github.com/Dao-AILab/flash-attention/pull/2145)
+- CuTe DSL · Hopper FMHA 提供基本布局与片内流水。参考 FlashAttention #2145 查看 SM90 pack-GQA 对 mask 广播的处理，另按题面固定归约树。 [CUTLASS Hopper FMHA](https://github.com/NVIDIA/cutlass/blob/v4.3.5/examples/python/CuTeDSL/hopper/fmha.py) · [FlashAttention #2145](https://github.com/Dao-AILab/flash-attention/pull/2145)
