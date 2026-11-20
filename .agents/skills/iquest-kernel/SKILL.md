@@ -1,19 +1,19 @@
 ---
 name: iquest-kernel
-description: 为 IQuest Kernel Competition 查找 NVIDIA H20 上的 CUDA C++、Triton、CuTe DSL 算子优化方案和上游实现。Use for H20 operator tuning, kernel profiling, or porting a GPU optimization to SM90.
+description: 为 IQuest Kernel Competition 查找 NVIDIA H20 上的 CUDA C++、Triton、CuTe DSL 算子优化方案和上游实现。Use for SwiGLU backward, sink attention, batch-invariant GQA, ISA indexer, and FP8 MoE on SM90.
 ---
 
 # IQuest Kernel
 
-用于比赛算子的优化检索。先从题面和 harness 取算子语义、shape、dtype、stride、误差阈值和计时边界。用实际耗时区分小形状的启动开销、低并行度、大形状的访存瓶颈和算力瓶颈。
+先从比赛题面和 harness 获取算子语义、shape、dtype、stride、误差要求和提交接口。按题名只读相关页面，需要判断资源或计时口径时再打开对应参考。
 
-## 硬件
+| 题名 / 搜索词 | 参考页 |
+| --- | --- |
+| SwiGLU backward / SiLU gradient / fused pointwise | [SwiGLU backward](references/swiglu-backward.md) |
+| Sink attention / learnable sink / online softmax | [Sink attention](references/sink-attention.md) |
+| Batch-invariant GQA / fixed split-KV / deterministic attention | [Batch-invariant GQA](references/batch-invariant-gqa.md) |
 
-查设备规格、occupancy、roofline 或 Hopper 指令条件时，读 [H20 规格与性能估算](references/h20.md)。
+- 查显存带宽、L2、occupancy、SM90 和 TMA/WGMMA 时读 [H20 规格](references/h20.md)。
+- 查计时、得分、工具链与提交限制时读 [初赛规则与 FAQ 摘要](references/competition.md)。
 
-## 赛制来源
-
-正式赛五道优化题、目标 H20 与三种 DSL 来自备赛需求。两个飞书链接的未登录请求跳转至登录页。提交接口、允许的库、工具链版本和计分规则以比赛题面和官方材料为准。
-
-- [比赛赛制](https://l4x826wg3c.feishu.cn/wiki/M9BFwcYVgiTF34k9eiTckLAcngT?from=from_copylink)
-- [比赛 FAQ](https://l4x826wg3c.feishu.cn/wiki/Jk1nwWk7Pij1vNkO8FCcYVCKnog?from=from_copylink)
+选出一个与实际 shape 相符的起点，再针对浪费最大的访存、launch 或低并行度做改动。用完整正确性要求和逐用例耗时验证，核对引入的上游代码许可、目标架构和 API 版本。把上游实测配置与 H20 待测配置分别标明。
