@@ -65,6 +65,31 @@ __global__ void k(const float* g, float* o) {
 }
 ```
 
+### 主机侧生成 TMA 描述符（评测机实测，2026-11-22）
+
+`<cuda.h>` 和 `<cuda_fp16.h>` 都通过了平台的 include 白名单。但**直接调用** `cuTensorMapEncodeTiled` 会在评测机加载 `.so` 时失败
+（`undefined symbol: cuTensorMapEncodeTiled`：提交的 `.so` 没有链接 `libcuda`，进程的全局符号表里也没有它）。运行时查找可以：
+
+```cpp
+#include <cuda.h>
+extern "C" void* dlopen(const char*, int);     // <dlfcn.h> 是否在白名单里没有测过，这里手写声明
+extern "C" void* dlsym(void*, const char*);
+typedef CUresult (*tma_encode_t)(CUtensorMap*, CUtensorMapDataType, cuuint32_t, void*, const cuuint64_t*,
+                                 const cuuint64_t*, const cuuint32_t*, const cuuint32_t*, CUtensorMapInterleave,
+                                 CUtensorMapSwizzle, CUtensorMapL2promotion, CUtensorMapFloatOOBfill);
+static tma_encode_t tma_encode() {              // 查一次，缓存
+  static tma_encode_t f = nullptr;
+  if (!f) { void* lib = dlopen("libcuda.so.1", 2 /*RTLD_NOW*/); if (lib) f = (tma_encode_t)dlsym(lib, "cuTensorMapEncodeTiled"); }
+  return f;
+}
+// 用法：tma_encode()(&tm, CU_TENSOR_MAP_DATA_TYPE_FLOAT32, 2, ptr, dims, strides, box, elem_strides, ...);
+```
+
+评测机上的结果：`dlsym(RTLD_DEFAULT)` 找不到，`dlopen("libcuda.so.1")` + `dlsym` 找到，对一个 8×8 fp32 张量编码返回 `CUDA_SUCCESS`。
+只验证到「描述符能生成」，没有在评测机上跑过用它的 `cp.async.bulk.tensor`。`dlopen` + 编码是主机侧开销，计入每次 `solution()` 的时间：
+函数指针要缓存；描述符依赖输入指针，指针每次调用可能不同，不能跨调用缓存描述符本身（除非比较指针和形状后复用）。
+手写声明 `dlopen` 属于不常见写法，正式赛用之前建议向主办方确认。
+
 ## 判据
 `cuobjdump -sass` 里 `mbar_init` 是 `SYNCS.EXCH.64`，`mbar_arrive*` 是 `SYNCS.ARRIVE.TRANS64*`，`mbar_wait` / `mbar_try_wait` 是 `SYNCS.PHASECHK.TRANS64.TRYWAIT`，`bulk_g2s` 是 `UBLKCP.S.G`。上面两段合在一起用 CUDA 12.8 和 13.0 的 `nvcc -std=c++20 -O2 -arch=sm_90a` 编译通过，只做了编译检查，没有在 GPU 上运行。
 

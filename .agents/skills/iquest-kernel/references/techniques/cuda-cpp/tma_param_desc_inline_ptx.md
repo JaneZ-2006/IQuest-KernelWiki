@@ -33,7 +33,7 @@ extern "C" __global__ void k_gmem(const CUtensorMap* tmg, ...) {
 
 gmem 路线（`cudaMemcpy` 描述符到显存 + acquire fence）只在描述符要在设备上改写（`tensormap.replace`）或每个 CTA 一份时才用。
 
-注意：这条依赖 `<cuda.h>` 和主机侧 `cuTensorMapEncodeTiled`（Driver API）；评测平台的 include 白名单是否放行 `<cuda.h>` 条目没有涉及，需自行确认。
+注意：这条依赖 `<cuda.h>` 和主机侧 `cuTensorMapEncodeTiled`（Driver API）。评测平台实测（2026-11-22）：`<cuda.h>` 通过白名单，但直接调用该函数会在加载 `.so` 时报 `undefined symbol`，要用 `dlopen("libcuda.so.1")` + `dlsym` 取函数指针，写法见 `mbarrier_helpers` 页。
 
 ## 判据
 
