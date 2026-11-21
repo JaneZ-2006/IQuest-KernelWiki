@@ -30,6 +30,8 @@ description: 为 IQuest Kernel Competition 查找 NVIDIA H20 上的 CUDA C++、T
 | 矩阵乘 / GEMM + 激活 / 精度选择 / 量化 GEMM | [稠密矩阵乘](references/general/gemm.md) |
 | 小用例 / launch 开销 / 评测口径 / 无 NCU 的测量 / Run 探针 | [小用例的固定开销与测量方法](references/general/fixed-overhead.md) |
 
+已经有 SASS 或寄存器读数、要找具体写法时，读 [技巧页索引](references/techniques/index.md)：约一百个单页技巧，每页是症状、可照抄的写法、SASS 判据、上游数字和陷阱。先看索引里的「profile 症状」和「上游证据」两列，再只读对得上的页。
+
 需要已有实现、PR 改动或测量记录时，跟随算子页末尾的「优化案例」。先比对上游的 shape、精度、硬件和软件版本，再选一条适合当前瓶颈的做法。
 
 选出一个与实际 shape 相符的起点，再针对浪费最大的访存、launch 或低并行度做改动。用完整正确性要求和逐用例耗时验证，核对引入的上游代码许可、目标架构和 API 版本。把上游实测配置与 H20 待测配置分别标明。
