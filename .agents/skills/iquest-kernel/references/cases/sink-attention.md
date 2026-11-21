@@ -17,5 +17,5 @@
 
 ## CuTe DSL 的 sink backward 与空行
 
-- **改动** FlashAttention #2706 为 SM90 等架构增加 learnable sink backward，使用输出归约与 LSE 推出 sink 梯度，并增加 sink-only 行处理。查 `flash_bwd_postprocess.py`。FlashInfer #9693 展示 persistent decode 中空 KV 任务仍需遵循最后的 barrier 顺序。 [FlashAttention PR #2706](https://github.com/Dao-AILab/flash-attention/pull/2706/files) · [FlashInfer PR #9693](https://github.com/flashinfer-ai/flashinfer/pull/9693/files)
+- **改动** FlashAttention #2706 为 SM90 等架构增加 learnable sink backward，使用输出归约与 LSE 推出 sink 梯度，并增加 sink-only 行处理。查 `flash_bwd_postprocess.py`。FlashInfer #9693 展示 persistent decode 中空 KV 任务仍需遵循最后的 barrier 顺序。两个 PR 在 2026-11-21 核对时均为 open，代码可能继续变动。 [FlashAttention PR #2706](https://github.com/Dao-AILab/flash-attention/pull/2706/files) · [FlashInfer PR #9693](https://github.com/flashinfer-ai/flashinfer/pull/9693/files)
 - **H20 试法** forward 用空行检查输出、LSE 和各 warp 同步。如果题目要求 backward，从全局 LSE 计算 sink 概率并核对每 head 梯度的归约轴。CuTe DSL 对照比赛版本 4.3.5 的可用 API。

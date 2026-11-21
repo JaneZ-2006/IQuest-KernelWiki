@@ -9,7 +9,7 @@
 
 ## HyScale / FlashTopK 的融合 score + select
 
-- **改动** 按采样阈值过滤 score，融合打分和入选候选写回。候选不足或超过容量的行有 exact 处理路径，避免近似阈值改变最终 Top-k。仓库列出 SM90 H20、FP8/BF16、32 heads × 128 及 K≤4096 的支持，依赖 CuTe DSL 4.5+。论文的训练性能数字来自其多 GPU 实验。 [HyScale 论文](https://arxiv.org/abs/2610.32057) · [FlashTopK 源码与支持范围](https://github.com/Tencent-Hunyuan/FlashTopK)
+- **改动** 按采样阈值过滤 score，融合打分和入选候选写回。候选不足或超过容量的行有 exact 处理路径，避免近似阈值改变最终 Top-k。仓库列出 SM90 H20、FP8/BF16、32 heads × 128 及 K≤4096 的支持，依赖 CuTe DSL 4.5+，高于比赛镜像的 4.3.5，移植思路而非直接复用代码。论文的训练性能数字来自其多 GPU 实验。 [HyScale 论文](https://arxiv.org/abs/2610.32057) · [FlashTopK 源码与支持范围](https://github.com/Tencent-Hunyuan/FlashTopK)
 - **H20 试法** 先测逐 tile exact local Top-k 加 final merge，比较省下的完整 logits 与候选流量 `num_tiles * K * (score_bytes + index_bytes)`。如果 K 接近 tile 长度，再评估阈值筛选及慢路径占比。始终保持题目要求的全局 tie-break。
 
 ## RadiK 与 DeepSelect 的 radix selection
@@ -24,5 +24,5 @@
 
 ## TensorRT-LLM #11899 融合 indexer K 预处理
 
-- **改动** 将两段 BF16 输入拼接、128 维 Walsh–Hadamard、缩放与 E4M3 量化融合成一个 CUDA kernel，同时产生 per-row scale。查 `fusedCatHadamardFp8.cu`。 [TensorRT-LLM PR #11899](https://github.com/NVIDIA/TensorRT-LLM/pull/11899/files) · [KernelWiki 线索](https://github.com/mit-han-lab/KernelWiki/blob/master/sources/prs/TensorRT-LLM/PR-11899.md)
-- **H20 试法** 如题面确实含类似预变换，比较写回完整中间张量与寄存器内变换后直接量化。打分已拿到量化 Q/K 时直接复用其布局，省去重复预处理。
+- **改动** 将两段 BF16 输入拼接、逐行取 amax 定 scale 与 E4M3 量化融合成一个 CUDA kernel，同时产生 per-row scale。每行一个 warp，每 CTA 8 行，BF16 用 8 字节向量读，FP8 用 4 字节写。该 PR 不含 Walsh–Hadamard 变换。查 `fusedCatFp8.cu`。 [TensorRT-LLM PR #11899](https://github.com/NVIDIA/TensorRT-LLM/pull/11899/files) · [KernelWiki 线索](https://github.com/mit-han-lab/KernelWiki/blob/master/sources/prs/TensorRT-LLM/PR-11899.md)
+- **H20 试法** 如题面确实含类似的拼接或预变换，比较写回完整中间张量与寄存器内处理后直接量化。打分已拿到量化 Q/K 时直接复用其布局，省去重复预处理。

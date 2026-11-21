@@ -24,3 +24,7 @@
 ## 优化案例
 
 按改动、上游实现和 H20 试法查阅 [优化案例](cases/batch-invariant-gqa.md)。
+
+## 机制线索
+
+指令级的症状与做法（含在 SM90 上不可用的项）见 [SM90 机制速查](sm90-mechanisms.md#sink-attention-与-batch-invariant-gqa)。
