@@ -19,6 +19,17 @@ description: 为 IQuest Kernel Competition 查找 NVIDIA H20 上的 CUDA C++、T
 - 查计时、得分、工具链与提交限制时读 [初赛规则与 FAQ 摘要](references/competition.md)。
 - 从 SASS 症状找做法（launch 间隙、load 下沉、spill、掩码、gather、FP8 量化、原子累加），以及哪些指令在 SM90 或默认编译目标下不可用，读 [SM90 机制速查](references/sm90-mechanisms.md)。
 
+正式题以外的算子（模拟赛题库、通用做法）按类别读：
+
+| 类别 / 搜索词 | 参考页 |
+| --- | --- |
+| 题库里有哪些题、接口、容差、用例尺寸、主机指针陷阱 | [题库速查](references/general/problem-bank.md) |
+| 激活函数 / 逐元素 / elementwise / 带宽平台 | [逐元素映射](references/general/elementwise.md) |
+| norm / loss / argmax / softmax / 按维归约 / 两阶段融合 | [归约、归一化与前缀](references/general/reduction.md) |
+| 卷积 / 池化 / 模板 / edge detect / box blur | [模板、卷积与池化](references/general/stencil-conv-pool.md) |
+| 矩阵乘 / GEMM + 激活 / 精度选择 / 量化 GEMM | [稠密矩阵乘](references/general/gemm.md) |
+| 小用例 / launch 开销 / 评测口径 / 无 NCU 的测量 / Run 探针 | [小用例的固定开销与测量方法](references/general/fixed-overhead.md) |
+
 需要已有实现、PR 改动或测量记录时，跟随算子页末尾的「优化案例」。先比对上游的 shape、精度、硬件和软件版本，再选一条适合当前瓶颈的做法。
 
 选出一个与实际 shape 相符的起点，再针对浪费最大的访存、launch 或低并行度做改动。用完整正确性要求和逐用例耗时验证，核对引入的上游代码许可、目标架构和 API 版本。把上游实测配置与 H20 待测配置分别标明。
