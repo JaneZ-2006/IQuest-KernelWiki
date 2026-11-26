@@ -16,6 +16,7 @@ description: 为 IQuest Kernel Competition 查找 NVIDIA H20 上的 CUDA C++、T
 | FP8 MoE / routing / quantization / grouped GEMM | [FP8 MoE](references/fp8-moe.md) |
 
 - 查显存带宽、L2、occupancy、SM90 和 TMA/WGMMA 时读 [H20 规格](references/h20.md)。
+- 要评测机上**实测**的数（带宽上限、launch / D2H 开销、warp load 连续性、block 大小与 barrier、逐元素函数代价、读两遍的代价、L2 冷热）时读 [H20 评测机实测](references/h20-probe.md)。
 - 查计时、得分、工具链与提交限制时读 [初赛规则与 FAQ 摘要](references/competition.md)。
 - 从 SASS 症状找做法（launch 间隙、load 下沉、spill、掩码、gather、FP8 量化、原子累加），以及哪些指令在 SM90 或默认编译目标下不可用，读 [SM90 机制速查](references/sm90-mechanisms.md)。
 
