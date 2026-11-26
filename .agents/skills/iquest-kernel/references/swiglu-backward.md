@@ -1,3 +1,4 @@
+<!-- kind: operator-guide; trust: upstream-measured; scope: 正式题 swiglu-backward 的优化起点 -->
 # SwiGLU backward
 
 关键词 `SiLU` `sigmoid` `gating` `backward` `vectorized load` `SFU`

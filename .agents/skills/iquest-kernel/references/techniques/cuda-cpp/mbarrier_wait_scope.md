@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention, any; symptoms: sync-stall; sm90: partial; evidence: mixed -->
+<!-- tags: gemm, attention, any; symptoms: sync-stall; sm90: partial; evidence: mixed; bound: compute; role: technique; needs: async-pipeline; h20: untested -->
 # mbarrier_wait_scope：按 barrier 逐个选 mbarrier wait/arrive 的 `.sem.scope`，别让 cluster 作用域的 acquire 把 L1 冲掉
 
 **适用** 用了 thread block cluster、并且全核共用一个写死 `.acquire.cluster` 的 `mbar_wait` 封装的 kernel。

@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention; symptoms: sync-stall; sm90: sm_90a; evidence: static -->
+<!-- tags: gemm, attention; symptoms: sync-stall; sm90: sm_90a; evidence: static; bound: compute; role: starter; needs: none; h20: untested -->
 # wgmma_tma_mbarrier：TMA load → mbarrier 流水 → WGMMA SS 主循环的最小可运行路径
 
 **适用** 要用张量核吃满 SM90 算力的 GEMM / attention 主循环：gmem tile → 多级 smem 环形缓冲 → 张量核，consumer 要等「这一级的字节全部到齐」才能发 MMA。

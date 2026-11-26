@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention; symptoms: smem-conflict; sm90: yes; evidence: mixed -->
+<!-- tags: gemm, attention; symptoms: smem-conflict; sm90: yes; evidence: mixed; bound: compute; role: technique; needs: tensor-core; h20: untested -->
 # ldmatrix_wideK_conflict_free_face：宽 K 的 16-bit 操作数面用 K_SW128 swizzle（或奇数倍 16 B 行距）使 `ldmatrix` 每个相位无 bank 冲突
 
 **适用** K 连续的 16-bit 操作数面 `(M, K)`，由 `cp.async` 写入、warp 级 `ldmatrix` 读出喂 `mma.sync`，且 `K × 2 B` 是 128 B 的整数倍（K = 64 / 128 / 192 / 256 …）。

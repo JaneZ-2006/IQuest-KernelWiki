@@ -1,4 +1,4 @@
-<!-- tags: attention, gemm, gather-select; symptoms: sync-stall; sm90: sm_90a; evidence: gain -->
+<!-- tags: attention, gemm, gather-select; symptoms: sync-stall; sm90: sm_90a; evidence: gain; bound: compute; role: technique; needs: tensor-core, async-pipeline; h20: untested -->
 # midchain_stage_wait：一条 MMA 链跨两个半深度 stage 时，把第二个 stage 的等待放到链中间，让已发出的 MMA 盖住等待
 
 **适用** 一个 smem stage 只装 MMA 链 K 深度的一部分（如 64 行 × 半个 d），一条 QK 链要消费两个 stage；且 producer 是比 consumer 慢的逐行 gather。稠密 attention / GEMM（一链一 stage、producer 领先）不适用。

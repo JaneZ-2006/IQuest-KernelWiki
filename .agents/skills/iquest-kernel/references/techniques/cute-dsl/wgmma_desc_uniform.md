@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention; symptoms: reg-pressure, spill; sm90: sm_90a; evidence: neutral -->
+<!-- tags: gemm, attention; symptoms: reg-pressure, spill; sm90: sm_90a; evidence: neutral; bound: compute; role: diagnostic; needs: tensor-core; h20: untested -->
 # wgmma_desc_uniform：让 WGMMA 的 smem 操作数 descriptor 留在 uniform 寄存器（UR）里，不占每线程寄存器配额
 
 **适用** 主循环里常驻 4–6 个 WGMMA descriptor（多条 GEMM 链的 A/B、多缓冲的 B），且 descriptor 的切片坐标是运行时值（stage 号、warpgroup 号、块号）。

@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention; symptoms: smem-conflict; sm90: partial; evidence: static -->
+<!-- tags: gemm, attention; symptoms: smem-conflict; sm90: partial; evidence: static; bound: compute; role: technique; needs: tensor-core; h20: untested -->
 # tmem_wide_readback_stsm_mn_box：累加器 → bf16 → 每 warp 私有的暂存盒时，用 `stmatrix.trans` 一条指令写 4 个 8×8 矩阵，代替逐元素 `st.shared.u16`
 
 **适用** GEMM / attention epilogue，输出在 gmem 里以 MMA 的 M 维为连续维（swap-AB），每个 warp 自己写盒、fence、TMA store，没有跨 warp 会合。

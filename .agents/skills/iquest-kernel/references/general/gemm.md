@@ -1,3 +1,4 @@
+<!-- kind: operator-guide; trust: mixed; scope: 稠密矩阵乘类算子 -->
 # 稠密矩阵乘
 
 关键词 `GEMM` `FFMA` `tiling` `register blocking` `epilogue fusion` `mma.sync` `WGMMA` `precision`

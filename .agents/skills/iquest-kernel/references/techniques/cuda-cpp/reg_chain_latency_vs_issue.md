@@ -1,4 +1,4 @@
-<!-- tags: reduction, elementwise, any; symptoms: none; sm90: idea-only; evidence: mixed -->
+<!-- tags: reduction, elementwise, any; symptoms: none; sm90: idea-only; evidence: mixed; bound: any; role: method; needs: none; h20: untested -->
 # reg_chain_latency_vs_issue：线程内寄存器归约链，拆多累加器之前先算账——是「依赖深度 × 延迟」受限，还是「指令条数 ÷ 发射速率」受限
 
 **适用** 「落位 → 平方 / 乘加 → 线程内归约成一个标量 → `SHFL`」这类寄存器链，想用多累加器或平衡树缩短它。

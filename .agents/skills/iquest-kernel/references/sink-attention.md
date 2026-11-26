@@ -1,3 +1,4 @@
+<!-- kind: operator-guide; trust: upstream-measured; scope: 正式题 sink-attention 的优化起点 -->
 # Sink attention
 
 关键词 `learnable sink` `virtual token` `SDPA` `online softmax` `GQA` `causal`

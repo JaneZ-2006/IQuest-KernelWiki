@@ -1,4 +1,4 @@
-<!-- tags: gemm; symptoms: sync-stall, smem-conflict; sm90: yes; evidence: static -->
+<!-- tags: gemm; symptoms: sync-stall, smem-conflict; sm90: yes; evidence: static; bound: compute; role: starter; needs: none; h20: untested -->
 # mma_sync_subtile_broadcast_splitk：warp 级 `mma.sync` 喂不足 16 行的操作数用 stride-0 广播视图；warp 对的 split-K 部分和经 smem 两道 barrier 归并
 
 **适用** 小块两步 GEMM 链（典型：分块三角求逆的一层，算 −D⁻¹·C·A⁻¹，块边长 h 逐层 8 → 16 → 32）：最小层的 A 操作数只有 8 行（小于 `m16n8k*` 的 M=16 atom），最大层一条输出带由两个 warp 分担。

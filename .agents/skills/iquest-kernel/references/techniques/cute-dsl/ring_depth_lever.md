@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention; symptoms: sync-stall; sm90: yes; evidence: neutral -->
+<!-- tags: gemm, attention; symptoms: sync-stall; sm90: yes; evidence: neutral; bound: compute; role: diagnostic; needs: async-pipeline; h20: untested -->
 # ring_depth_lever：手搭 mbarrier 环的「深度」旋钮——改哪一行、smem 账怎么算、怎么验证、什么时候根本没用
 
 **适用** 已经有 producer/consumer 分工、每个 stage 一对 full/empty mbarrier 的手写流水（stage 下标 `i % X_STAGE`，phase `(i // X_STAGE) % 2`）。加深让 producer 多领先几块，变浅给别的环腾共享内存。

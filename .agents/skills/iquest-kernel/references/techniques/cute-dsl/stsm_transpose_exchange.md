@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention; symptoms: smem-conflict; sm90: sm_90a; evidence: static -->
+<!-- tags: gemm, attention; symptoms: smem-conflict; sm90: sm_90a; evidence: static; bound: compute; role: technique; needs: tensor-core; h20: untested -->
 # stsm_transpose_exchange：上游 MMA 的 C 片段写进 smem 给下游 MMA 当操作数且需要转置时，把转置放在写侧（转置版 `stmatrix`）
 
 **适用** 两级矩阵乘之间的 smem 交接面：上游产出 `(M, N)` 的 C 片段，下游把它当操作数且「下游的 K 维 = 上游的 M 维」，读侧是 MMA 描述符直接读（没有 LDS）。

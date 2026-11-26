@@ -1,3 +1,4 @@
+<!-- kind: operator-guide; trust: upstream-measured; scope: 正式题 batch-invariant-gqa 的优化起点 -->
 # Batch-invariant GQA
 
 关键词 `grouped-query attention` `bitwise` `determinism` `fixed split size` `split-KV` `paged KV`

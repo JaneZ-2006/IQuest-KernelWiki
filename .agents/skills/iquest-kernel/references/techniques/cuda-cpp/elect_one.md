@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention, gather-select, any; symptoms: sync-stall; sm90: yes; evidence: static -->
+<!-- tags: gemm, attention, gather-select, any; symptoms: sync-stall; sm90: yes; evidence: static; bound: compute; role: technique; needs: none; h20: untested -->
 # elect_one：用 `elect.sync` 选出唯一线程去发「每 CTA / 每 warp 只能发一次」的指令
 
 **适用** 整个 warp（或 warpgroup）都会走到的代码路径上要发 TMA（`cp.async.bulk.tensor.*`）、`cp.async.bulk` / `cp.reduce.async.bulk`、`mbarrier.init`、单线程协议里的 `mbarrier.arrive.expect_tx`。这些都是逐线程指令，内联 PTX / CuTe C++ 的发射函数内部没有选举——整个 warp 走到就发 32 次。

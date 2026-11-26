@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention; symptoms: none; sm90: sm_90a; evidence: static -->
+<!-- tags: gemm, attention; symptoms: none; sm90: sm_90a; evidence: static; bound: compute; role: technique; needs: tensor-core; h20: untested -->
 # wgmma_mn_major_operand：MN-major 的 WGMMA smem 操作数——一次分配，按 k-major 写，用转置视图按 MN-major 读
 
 **适用** 同一块 smem 缓冲被两个**约化方向不同**的 GEMM 消费（一个沿连续方向约化，一个沿非连续方向），smem 预算放不下第二份转置拷贝；或缓冲由 TMA 落地（只能按 gmem 方向）。

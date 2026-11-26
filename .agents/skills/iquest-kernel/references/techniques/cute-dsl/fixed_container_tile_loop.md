@@ -1,4 +1,4 @@
-<!-- tags: attention, gemm; symptoms: spill, reg-pressure; sm90: sm_90a; evidence: static -->
+<!-- tags: attention, gemm; symptoms: spill, reg-pressure; sm90: sm_90a; evidence: static; bound: compute; role: technique; needs: tensor-core; h20: untested -->
 # fixed_container_tile_loop：寄存器工作集在 tile 循环外只建一次、逐 tile 覆写，使峰值等于各容器之和
 
 **适用** flash-attention 形状的主循环：一个常驻的大累加器 + 每个 tile 重建的小累加器 + 打包后的片段，在紧的 `setmaxnreg` 预算下跨 tile 循环。

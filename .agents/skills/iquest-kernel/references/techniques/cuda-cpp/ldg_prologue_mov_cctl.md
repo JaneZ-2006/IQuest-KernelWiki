@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention, gather-select, any; symptoms: load-sink; sm90: idea-only; evidence: static -->
+<!-- tags: gemm, attention, gather-select, any; symptoms: load-sink; sm90: idea-only; evidence: static; bound: memory; role: technique; needs: none; h20: untested -->
 # ldg_prologue_mov_cctl：越界行用地址钳位代替「谓词读 + 清零」，去掉读之前的一串清零指令
 
 **适用** 寄存器直喂（global → 寄存器 → `mma.sync`，或任何读完直接算）的 kernel 序幕里，用「先 `mov.b32 r, 0` 再 `@p ld`」处理越界行；并且越界行只影响它自己那部分输出、那部分输出本来就被 store 侧的边界判断丢弃。

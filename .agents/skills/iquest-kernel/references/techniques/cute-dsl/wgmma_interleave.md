@@ -1,4 +1,4 @@
-<!-- tags: attention, gemm; symptoms: sync-stall; sm90: sm_90a; evidence: static -->
+<!-- tags: attention, gemm; symptoms: sync-stall; sm90: sm_90a; evidence: static; bound: compute; role: technique; needs: tensor-core, async-pipeline; h20: untested -->
 # wgmma_interleave：同一 warpgroup 里两组互相依赖的 WGMMA 交错在飞（分级 `wait_group` + 跨迭代携带的寄存器 fragment）
 
 **适用** 主循环形如 `S_i = GEMM1(i)` → `P_i = f(S_i)`（寄存器逐元素 + 精度转换）→ `O += GEMM2(P_{i-1})`，GEMM2 的 A 操作数在寄存器里（RS 形式）——即 attention 的 QK → softmax → PV。

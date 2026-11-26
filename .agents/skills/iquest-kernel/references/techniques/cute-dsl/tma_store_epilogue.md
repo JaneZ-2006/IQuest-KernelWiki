@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention; symptoms: spill, smem-conflict, sync-stall; sm90: sm_90a; evidence: gain -->
+<!-- tags: gemm, attention; symptoms: spill, smem-conflict, sync-stall; sm90: sm_90a; evidence: gain; bound: compute; role: technique; needs: tensor-core, async-pipeline; h20: untested -->
 # tma_store_epilogue：张量核 kernel 的输出端——C 片段经 `stmatrix` 写进 swizzle 的 smem 环，fence 后由一个 warp 用 TMA store 整 tile 写回 gmem
 
 **适用** 主循环用 WGMMA 把结果累加在寄存器里、需要把 C tile 写回 gmem 的 GEMM / 注意力 kernel；逐坐标标量 store 直写 gmem 已成尾部瓶颈时。

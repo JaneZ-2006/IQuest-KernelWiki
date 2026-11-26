@@ -1,4 +1,4 @@
-<!-- tags: attention, reduction, any; symptoms: slow-math, smem-conflict, sync-stall; sm90: yes; evidence: static -->
+<!-- tags: attention, reduction, any; symptoms: slow-math, smem-conflict, sync-stall; sm90: yes; evidence: static; bound: compute; role: technique; needs: none; h20: untested -->
 # softmax_segment_ilp：具名 barrier 交接段里的三个 SASS 事实——`bar.arrive` 不是寄存器调度的栅栏、三目 max 不是 `FMNMX`、字节标志要整块读
 
 **适用** 两组 warp 通过 `bar.arrive` / `bar.sync` 单向交接一个在寄存器里算出的统计量（如行最大值）；以及任何写 running max、或每线程从 smem 读一小串字节标志的代码。

@@ -1,4 +1,4 @@
-<!-- tags: any, launch; symptoms: sync-stall; sm90: yes; evidence: static -->
+<!-- tags: any, launch; symptoms: sync-stall; sm90: yes; evidence: static; bound: overhead, compute; role: technique; needs: none; h20: untested -->
 # elect_one：每个 warp 恰好选一个线程去发「只能单线程发」的指令（PTX `elect.sync`）
 
 **适用** 用到 mbarrier / 裸 PTX `cp.async.bulk` 的 kernel：`mbarrier.init`、`mbarrier.expect_tx`、`mbarrier.arrive.expect_tx`、裸 `cp.async.bulk` 族只能由单线程发射。

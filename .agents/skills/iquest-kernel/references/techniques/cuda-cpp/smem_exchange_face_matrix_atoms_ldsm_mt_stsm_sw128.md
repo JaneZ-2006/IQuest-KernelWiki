@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention; symptoms: smem-conflict; sm90: partial; evidence: static -->
+<!-- tags: gemm, attention; symptoms: smem-conflict; sm90: partial; evidence: static; bound: compute; role: technique; needs: tensor-core, async-pipeline; h20: untested -->
 # smem_exchange_face_matrix_atoms_ldsm_mt_stsm_sw128：16 位交换面用 `ldmatrix.x4.trans` / `stmatrix.x4` 整块读写，代替逐元素 `LDS.U16` / `STS.U16`
 
 **适用** 寄存器里是 m16n8 C fragment 形状（warp 级 `mma.sync` 的 C fragment）的数据，要与一张 K-major `SWIZZLE_128B` 的 16 位 smem 面（TMA 落下的 box 形状）逐元素相遇，或窄化成 bf16 写进这样的面。

@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention; symptoms: spill, smem-conflict; sm90: sm_90a; evidence: static -->
+<!-- tags: gemm, attention; symptoms: spill, smem-conflict; sm90: sm_90a; evidence: static; bound: compute; role: technique; needs: tensor-core; h20: untested -->
 # cfrag_epilogue_stmatrix：WGMMA fp32 累加器降成 fp16，用 `stmatrix.x4` 无冲突写进 swizzle SMEM 再 TMA store
 
 **适用** 手写 CUDA 的 WGMMA kernel 尾段：「累加器 → SMEM → 批量拷出」的任何 epilogue。

@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention, any; symptoms: sync-stall; sm90: yes; evidence: mixed -->
+<!-- tags: gemm, attention, any; symptoms: sync-stall; sm90: yes; evidence: mixed; bound: compute; role: technique; needs: async-pipeline; h20: untested -->
 # mbarrier_wait_encoding：mbarrier 等待的三种编码（带 hint 的 try_wait / 无 hint 的 try_wait / test_wait 自旋）怎么选
 
 **适用** 生产者等 empty、消费者等 full 的 mbarrier 环，且等待**经常真的发生**（每拍都要等对方）。

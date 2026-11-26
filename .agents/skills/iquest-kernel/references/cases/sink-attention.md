@@ -1,3 +1,4 @@
+<!-- kind: case-study; trust: upstream-measured; scope: 正式题 sink-attention 的上游实现与 PR 案例 -->
 # Sink attention 优化案例
 
 ## GPT-OSS Triton 将 sink 放在 softmax 收尾

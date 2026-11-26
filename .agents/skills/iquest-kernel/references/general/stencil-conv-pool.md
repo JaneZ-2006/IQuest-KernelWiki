@@ -1,3 +1,4 @@
+<!-- kind: operator-guide; trust: mixed; scope: 模板、卷积、池化类算子 -->
 # 模板、卷积与池化
 
 关键词 `stencil` `conv` `pooling` `box blur` `edge detect` `halo` `separable`

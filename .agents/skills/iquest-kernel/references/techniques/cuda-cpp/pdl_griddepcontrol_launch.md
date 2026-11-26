@@ -1,4 +1,4 @@
-<!-- tags: launch, any; symptoms: multi-launch; sm90: yes; evidence: gain -->
+<!-- tags: launch, any; symptoms: multi-launch; sm90: yes; evidence: gain; bound: overhead; role: technique; needs: none; h20: limited -->
 # pdl_griddepcontrol_launch：同一 stream 上连续两个 kernel 用 `griddepcontrol` 交接（PDL），让后一个的 launch 间隙藏进前一个的尾部
 
 **适用** 一次调用连续 launch 两个以上 kernel，后一个读前一个写的 global 数据，且后一个本身只跑几到几十 µs。
@@ -51,3 +51,7 @@ B200 探针：200 对背靠背 A→B，普通 launch 7.99 µs/对，属性 + 核
 - `cudaLaunchKernelEx` 是模板，`int*` 传给 `const int*` 形参要显式转换，否则模板推导报错；要检查返回值。上游用 `__ldcg` 读 A 的输出，普通 load 未测。两条指令不能出现在 `__CUDA_ARCH__ < 900` 的编译路径上。
 
 来源：ForgeKernel `hw_kb/cuda/sm100/pdl_griddepcontrol_launch.md`（Apache-2.0）。条目的认证状态：CUDA 模式 B200 GPU 探针三条契约全部 PASS（`pdl-numeric` max_diff=0、`pdl-early-launch`、`pdl-sass`），认证的是数值、提前触发下依赖方 prologue 早于前一 kernel 结束、SASS 足迹；探针里的链式计时只是事实读数。
+
+## H20 实测
+
+评测机探针：空 launch 4.7 µs，同一次调用里第二次 launch 只多 1.5 µs。PDL 能藏掉的 launch 间隙上限就是这 1.5 µs 左右，只对几十微秒以下的用例有意义。PDL 本身没有在评测机上试过。 数据见 [H20 评测机实测](../../h20-probe.md)。

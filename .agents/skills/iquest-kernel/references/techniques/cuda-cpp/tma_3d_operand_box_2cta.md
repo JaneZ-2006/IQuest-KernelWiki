@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention; symptoms: none; sm90: partial; evidence: neutral -->
+<!-- tags: gemm, attention; symptoms: none; sm90: partial; evidence: neutral; bound: compute; role: diagnostic; needs: tensor-core, async-pipeline, cluster; h20: untested -->
 # tma_3d_operand_box_2cta：一个 stage 沿连续维跨 n 个 SW128 原子时，把连续维切成 `(64, n)` 的 rank-3 map，一条 `UTMALDG.3D` 搬完
 
 **适用** 用 tensor map TMA（`cp.async.bulk.tensor`）把 16 位操作数搬进 `SWIZZLE_128B` 的 smem 面，且每个 stage 的 `BK = 64·n`（跨 n 个 swizzle 原子）。

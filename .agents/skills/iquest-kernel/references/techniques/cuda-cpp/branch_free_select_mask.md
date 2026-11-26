@@ -1,4 +1,4 @@
-<!-- tags: elementwise, attention, gather-select, any; symptoms: slow-math; sm90: yes; evidence: mixed -->
+<!-- tags: elementwise, attention, gather-select, any; symptoms: slow-math; sm90: yes; evidence: mixed; bound: compute; role: technique; needs: none; h20: untested -->
 # branch_free_select_mask：逐列有效位用 select 写，不要把位转成 float 再乘加
 
 **适用** 每列一个 0/1 标志（mask / padding）决定取数据值还是「停泊值」的逐元素路径，例如带 mask 的 softmax 前处理。

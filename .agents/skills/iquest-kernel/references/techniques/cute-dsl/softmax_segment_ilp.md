@@ -1,4 +1,4 @@
-<!-- tags: attention, reduction, elementwise; symptoms: slow-math, smem-conflict, sync-stall; sm90: yes; evidence: mixed -->
+<!-- tags: attention, reduction, elementwise; symptoms: slow-math, smem-conflict, sync-stall; sm90: yes; evidence: mixed; bound: compute; role: technique; needs: none; h20: untested -->
 # softmax_segment_ilp：行最大/行求和这类逐元素段里，哪些改写真能改变 SASS 和耗时（`fmax`、宽字读标志），哪些白改
 
 **适用** 在线 softmax / 行统计量（行 max、行和）的寄存器段，尤其是两组 warp 经 named barrier 单向交接行统计量的串行链；单组也适用其中的指令类结论。

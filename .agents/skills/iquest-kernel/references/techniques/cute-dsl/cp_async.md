@@ -1,4 +1,4 @@
-<!-- tags: gather-select, attention, gemm; symptoms: load-sink, smem-conflict; sm90: yes; evidence: mixed -->
+<!-- tags: gather-select, attention, gemm; symptoms: load-sink, smem-conflict; sm90: yes; evidence: mixed; bound: memory, compute; role: starter; needs: none; h20: untested -->
 # cp_async：按运行时行号把整行从 gmem 异步搬进 smem（`cp.async` / `LDGSTS`），不经寄存器
 
 **适用** 供给的行集合运行时才知道（下标数组、页表、压缩后的行号），TMA 描述符描述不了；规则块（连续 tile / 固定步长）请用 TMA。

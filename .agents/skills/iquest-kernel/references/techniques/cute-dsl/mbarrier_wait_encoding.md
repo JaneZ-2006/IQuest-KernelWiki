@@ -1,4 +1,4 @@
-<!-- tags: attention, gemm, gather-select; symptoms: sync-stall; sm90: yes; evidence: mixed -->
+<!-- tags: attention, gemm, gather-select; symptoms: sync-stall; sm90: yes; evidence: mixed; bound: compute; role: technique; needs: async-pipeline; h20: untested -->
 # mbarrier_wait_encoding：mbarrier 等待的两种编码——挂起式等待 ↔ 非阻塞 try/test + 显式自旋
 
 **适用** mbarrier 流水已经建好、等待目标也对，但热路径上每趟都要经过一次等待（warp 专门化的 producer/consumer 主循环）。只管**怎么编码等待**，不管流水怎么搭。

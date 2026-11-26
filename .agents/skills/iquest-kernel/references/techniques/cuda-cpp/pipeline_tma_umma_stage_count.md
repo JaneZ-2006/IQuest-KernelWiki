@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention, any; symptoms: sync-stall; sm90: partial; evidence: gain -->
+<!-- tags: gemm, attention, any; symptoms: sync-stall; sm90: partial; evidence: gain; bound: compute; role: technique; needs: tensor-core, async-pipeline; h20: untested -->
 # pipeline_tma_umma_stage_count：操作数环的深度 S 该多深——加深到饱和为止，不是越深越好；以及每 CTA 的 smem 上限
 
 **适用** S 级 mbarrier 环（`cp.async.bulk` / TMA 生产者 + 计算消费者），要决定级数，或想把 smem 腾给更大的 tile。

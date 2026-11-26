@@ -1,4 +1,4 @@
-<!-- tags: elementwise, reduction, stencil, attention, any; symptoms: load-sink; sm90: yes; evidence: static -->
+<!-- tags: elementwise, reduction, stencil, attention, any; symptoms: load-sink; sm90: yes; evidence: static; bound: memory; role: technique; needs: none; h20: limited -->
 # ldg_issue_order_pin：把第一批 `LDG` 全部钉在第一个浮点消费者之前（依赖令牌 / 单趟循环）
 
 **适用** 线程开头发出几组互相独立的全局读、然后才开始浮点运算的 kernel。ptxas 为了省寄存器，可能把后用的那几组 `LDG` 下沉到前一组的第一个 FP 消费者之后（甚至越过 `BAR`），多出一次串行的内存往返。
@@ -50,3 +50,7 @@ asm volatile("{\n\t.reg .pred q;\n\t.reg .b32 c;\n\tmov.b32 c, %49;\n"
 4. SASS 里没有 `LDG` 下沉时不要钉——那是纯代价（寄存器成本是真的：钉住后后用组的结果字从入口一直活到消费者）。读之后的运算每改一次都要重数。
 
 来源：ForgeKernel `hw_kb/cuda/sm100/ldg_issue_order_pin.md`（Apache-2.0）。条目的认证状态：CUDA 模式 GPU 探针 `PROBE PASS`（`ldg-pin-toyA-numeric` max_diff=0、`ldg-pin-toyA-sass`，探针未随发布附带）；只认证数值和静态 SASS 顺序，不认证收益。
+
+## H20 实测
+
+评测机探针：内存受限的拷贝里，每线程在途 load 从 1 条加到 2 条快 7%，2 条以上不再变快（3.55 TB/s 封顶）。所以这页的做法只在「每线程只有 1 条 load 在途」或小用例（延迟受限）时有收益，带宽受限的大用例不要指望它。 数据见 [H20 评测机实测](../../h20-probe.md)。

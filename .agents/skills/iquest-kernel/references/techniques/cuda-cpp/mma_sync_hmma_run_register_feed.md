@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention; symptoms: none; sm90: partial; evidence: neutral -->
+<!-- tags: gemm, attention; symptoms: none; sm90: partial; evidence: neutral; bound: compute; role: diagnostic; needs: tensor-core; h20: untested -->
 # mma_sync_hmma_run_register_feed：寄存器喂数的 `mma.sync`（`HMMA.16816.F32`）串在 SASS 里为什么长那样——累加器距离、A 四元组落位与 `MOV`、展开与滚动
 
 **适用** 用 `mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32` 且操作数来自寄存器（smem 或 global 直读）的小 GEMM / 注意力 kernel。主要用来读 SASS、排除假嫌疑，**不是现成的提速杠杆**。

@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention, any; symptoms: sync-stall; sm90: partial; evidence: gain -->
+<!-- tags: gemm, attention, any; symptoms: sync-stall; sm90: partial; evidence: gain; bound: compute; role: technique; needs: cluster; h20: untested -->
 # cta_pair_consumer_peek：`mbarrier.try_wait` 式的非阻塞 peek 只在「后面确实还有一次等待」时才发
 
 **适用** 用 mbarrier 环做生产者/消费者流水（TMA 或 bulk 拷贝供数、warp 专职消费）的 kernel，循环体写成「等待 → 消费 → peek 下一槽」。

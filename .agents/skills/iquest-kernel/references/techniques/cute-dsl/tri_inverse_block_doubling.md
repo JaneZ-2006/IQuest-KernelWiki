@@ -1,4 +1,4 @@
-<!-- tags: gemm; symptoms: spill, reg-pressure, smem-conflict, load-sink; sm90: yes; evidence: gain -->
+<!-- tags: gemm; symptoms: spill, reg-pressure, smem-conflict, load-sink; sm90: yes; evidence: gain; bound: memory, compute; role: technique; needs: tensor-core; h20: untested -->
 # tri_inverse_block_doubling：64×64 单位下三角块在 16-bit smem 面上就地求逆——对角 8×8 前代 + `mma.sync` 块倍增 8→16→32→64
 
 **适用** 一个 128 线程的 warpgroup 持有 64×64 严格下三角矩阵 A（f32 C 片段），需要 `(I + A)^{-1}` 交给下游矩阵指令 / 描述符。推广：任何「长串行标量递推」能改写成分块公式时，把大部分工作量交给张量核。

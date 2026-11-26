@@ -1,4 +1,4 @@
-<!-- tags: any; symptoms: none; sm90: yes; evidence: static -->
+<!-- tags: any; symptoms: none; sm90: yes; evidence: static; bound: any; role: method; needs: none; h20: untested -->
 # ptx_escape：DSL 没封装的 PTX 指令 / 修饰符，用 `llvm.inline_asm` 直接发射，并用 SASS 助记符计数确认真的发出去了
 
 **适用** 目标 SASS 里要出现某条指令或修饰符（`cp.async` 的 `.L2::256B`、`cp.reduce.async.bulk`、`shfl.sync.idx`、`cvt.rn.f16x2.f32` 等），但 CuTe DSL 的 op 构造参数里找不到。

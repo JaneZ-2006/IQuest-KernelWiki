@@ -1,4 +1,4 @@
-<!-- tags: any; symptoms: none; sm90: yes; evidence: static -->
+<!-- tags: any; symptoms: none; sm90: yes; evidence: static; bound: any; role: method; needs: none; h20: untested -->
 # ptx_sass_census_criteria：用 PTX/SASS 指令计数验证「机制确实落到指令里」时，别把计数工具的错当成 kernel 的错
 
 **适用** 任何「数值上看不出来、只能靠指令足迹确认」的机制：异步拷贝、barrier、packed 转换、`LDSM`、`setmaxnreg`。这是一条**读数方法**，不教机制本身。

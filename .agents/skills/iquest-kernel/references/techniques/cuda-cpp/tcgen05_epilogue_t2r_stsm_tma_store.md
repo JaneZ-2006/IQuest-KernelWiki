@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention, fp8-quant; symptoms: smem-conflict, sync-stall; sm90: partial; evidence: mixed -->
+<!-- tags: gemm, attention, fp8-quant; symptoms: smem-conflict, sync-stall; sm90: partial; evidence: mixed; bound: compute; role: technique; needs: tensor-core, async-pipeline; h20: untested -->
 # tcgen05_epilogue_t2r_stsm_tma_store：结果从寄存器 → 转 bf16 → 带 swizzle 映像的 smem 暂存面 → `fence.proxy.async` → 会合 → TMA store → bulk group 记账
 
 **适用** 一个 tile 的结果已在各线程的寄存器里（fp32），要以 bf16 写回全局内存，并想用一条 TMA store 代替每线程的全局写。

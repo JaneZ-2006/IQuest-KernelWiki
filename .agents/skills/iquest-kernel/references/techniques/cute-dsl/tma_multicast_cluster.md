@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention, launch; symptoms: none; sm90: sm_90a; evidence: static -->
+<!-- tags: gemm, attention, launch; symptoms: none; sm90: sm_90a; evidence: static; bound: overhead; role: technique; needs: tensor-core, async-pipeline, cluster; h20: untested -->
 # tma_multicast_cluster：cluster launch + TMA multicast——簇内每个 CTA 只取 1/N，由 TMA 单元广播到全簇的 smem，同一份数据的 gmem 读量降到 1/N
 
 **适用** 相邻 CTA 要读同一份操作数的 GEMM / conv / 注意力（A 侧沿 N 广播、B 侧沿 M 广播）；内存带宽是瓶颈、producer 喂不饱 consumer 时。

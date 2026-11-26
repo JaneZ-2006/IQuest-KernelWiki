@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention, any; symptoms: sync-stall, branch-loop; sm90: partial; evidence: neutral -->
+<!-- tags: gemm, attention, any; symptoms: sync-stall, branch-loop; sm90: partial; evidence: neutral; bound: compute; role: diagnostic; needs: async-pipeline; h20: untested -->
 # mbarrier_ring_unrolled_const_addr：把 S 槽 mbarrier 环的生产者按 S 手工展开，stage 变编译期常量，barrier/槽地址折成「基址+立即数」
 
 **适用** 用 `cp.async.bulk`（或 tensor TMA）+ mbarrier 环把数据从 global 分批搬进 smem 的生产者/消费者管线。

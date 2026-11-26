@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention, any; symptoms: sync-stall; sm90: yes; evidence: neutral -->
+<!-- tags: gemm, attention, any; symptoms: sync-stall; sm90: yes; evidence: neutral; bound: compute; role: diagnostic; needs: async-pipeline; h20: untested -->
 # mbarrier_try_wait_fastpath_layout：识别 ptxas 给 mbarrier 等待的重试块选的三种布局，并说明不必手写「快路径」
 
 **适用** 任何用内联 PTX `mbarrier.try_wait` 的 kernel；读 SASS 时用来认等待点，不是性能杠杆。

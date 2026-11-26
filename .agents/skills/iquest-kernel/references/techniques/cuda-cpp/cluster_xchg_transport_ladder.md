@@ -1,4 +1,4 @@
-<!-- tags: reduction, attention, any; symptoms: sync-stall, smem-conflict; sm90: yes; evidence: mixed -->
+<!-- tags: reduction, attention, any; symptoms: sync-stall, smem-conflict; sm90: yes; evidence: mixed; bound: compute; role: technique; needs: cluster; h20: untested -->
 # cluster_xchg_transport_ladder：cluster 内每个 CTA 交换一个 f32 的四种 DSMEM 传输写法、约束和 SASS 形态
 
 **适用** 用 thread block cluster（CL ≤ 8，可移植上限）把「每 CTA 一个 f32」全交换成「每个线程都拿到 cluster 之和」，例如跨 CTA 的行归约、全局 max / sum。

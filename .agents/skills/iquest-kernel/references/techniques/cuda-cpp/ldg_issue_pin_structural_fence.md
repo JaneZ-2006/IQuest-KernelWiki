@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention, any; symptoms: load-sink, reg-pressure, spill; sm90: idea-only; evidence: mixed -->
+<!-- tags: gemm, attention, any; symptoms: load-sink, reg-pressure, spill; sm90: idea-only; evidence: mixed; bound: memory, compute; role: technique; needs: none; h20: untested -->
 # ldg_issue_pin_structural_fence：全局读直接喂 `mma.sync` 时用结构性栅栏钉住 `LDG`；稳态批次先量提前量，别硬钉
 
 **适用** 绕过 smem 的「global → 寄存器 → `mma.sync`」供数：一批全局读的结果直接当 MMA 操作数寄存器，源码里整批先发再消费，但 ptxas 把一部分 `LDG` 下沉到第一条 `HMMA` 之后。

@@ -1,3 +1,4 @@
+<!-- kind: constraint; trust: rule; scope: 计分、计时口径、提交限制 -->
 # 初赛规则与 FAQ 摘要
 
 ## 平台与提交

@@ -1,4 +1,4 @@
-<!-- tags: any; symptoms: spill, reg-pressure; sm90: yes; evidence: static -->
+<!-- tags: any; symptoms: spill, reg-pressure; sm90: yes; evidence: static; bound: compute; role: technique; needs: none; h20: untested -->
 # uniform_reg_budget：把地址/簿记这类 warp 内不变的整数量留在 uniform 寄存器（`UR*`）里，不占每线程寄存器配额
 
 **适用** 寄存器吃紧（spill，或寄存器数卡住驻留线程数）且工作集里有大量地址运算、循环簿记、stage 下标、描述符偏移的 kernel。浮点中间量不适用。

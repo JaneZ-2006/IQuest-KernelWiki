@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention, reduction, any; symptoms: smem-conflict; sm90: yes; evidence: mixed -->
+<!-- tags: gemm, attention, reduction, any; symptoms: smem-conflict; sm90: yes; evidence: mixed; bound: compute; role: technique; needs: none; h20: untested -->
 # merge_face_lds128_read_map：lane-major 写入（每 lane 8 B）、换线程映射后一次读 16 B 的 smem 交换面，怎么算并消掉读侧 bank 冲突
 
 **适用** 多个 warp 把寄存器里的 fp32 片段按 lane 顺序落进 smem，同步后由**另一种线程映射**用 `ld.shared.v4.f32` 拼接（跨 warp 归约、转置、换归属）。

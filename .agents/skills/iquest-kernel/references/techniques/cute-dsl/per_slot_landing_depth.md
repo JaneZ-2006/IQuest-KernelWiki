@@ -1,4 +1,4 @@
-<!-- tags: attention, gemm; symptoms: sync-stall; sm90: yes; evidence: mixed -->
+<!-- tags: attention, gemm; symptoms: sync-stall; sm90: yes; evidence: mixed; bound: compute; role: technique; needs: async-pipeline; h20: untested -->
 # per_slot_landing_depth：同一个 smem 落地区里，只给「full 等待后立刻被读」的操作数流加一级 stage 深度，其余保持 1 级
 
 **适用** 融合主 kernel 的单层 TMA 落地区，多条操作数流共用一个已贴近上限的 smem 预算，各流「`full` 等待点 → 第一个消费它的 GEMM」的距离不同。

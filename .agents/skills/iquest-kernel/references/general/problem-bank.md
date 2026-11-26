@@ -1,3 +1,4 @@
+<!-- kind: catalog; trust: extracted; scope: 公开题库的接口、容差、用例尺寸 -->
 # 题库速查（Tensara 公开题库）
 
 关键词 `Tensara` `模拟赛` `接口` `容差` `host pointer` `test case sizes`

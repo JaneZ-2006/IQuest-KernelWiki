@@ -1,4 +1,4 @@
-<!-- tags: gather-select, attention; symptoms: load-sink, spill, branch-loop, smem-conflict; sm90: yes; evidence: gain -->
+<!-- tags: gather-select, attention; symptoms: load-sink, spill, branch-loop, smem-conflict; sm90: yes; evidence: gain; bound: memory, compute; role: technique; needs: none; h20: untested -->
 # gather_index_prefetch_predicated：带无效行的 gather 拆成两段——下标段「钳位 select + 无条件 load + live 标志」，拷贝段「按 live 连发 cp.async / 整行 STS.128 清零」
 
 **适用** `smem[r] = src[idx[r]]`，`idx` 运行期从 gmem 读；每线程负责多行，每行若干条 16 B `cp.async`，行集里混有无效行（哨兵下标 / 超出运行期有效长度），无效行在 smem 里必须是 0。

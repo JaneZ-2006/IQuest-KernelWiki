@@ -1,3 +1,4 @@
+<!-- kind: measurement; trust: h20-measured; scope: 评测机上实测的带宽上限、固定开销、同步与逐元素函数代价 -->
 # H20 评测机实测：访存、固定开销与同步的代价
 
 关键词 `H20` `probe` `带宽上限` `launch 开销` `warp load 连续性` `barrier` `block 大小` `逐元素函数代价` `L2 冷热` `TMA bulk` `cp.async`
@@ -28,6 +29,34 @@
 - **`shape` 这类小整数数组参数是主机指针还是设备指针因题而异**：argmax 是主机指针（在 kernel 里解引用报 illegal memory access），
   softmax 是设备指针（在主机上解引用会让评测器以 -11 退出）。用 `cudaPointerGetAttributes` 判断。CuTe DSL 的解没有这个问题：张量形状是静态的，trace 时从 `input.shape` 读。
 - 静态 `__shared__` 上限 48 KiB；每线程寄存器 × block 线程数超过 65536 时 launch 失败（下表里 1024 线程的几项「启动失败」就是这个原因）。
+
+## 按瓶颈类型取舍
+
+由本页数据归纳；检索工具按 `--bound` 取对应一节。先判断类型：`bytes` = 一次调用读 + 写的字节数，`t_mem = bytes / 3.55e12` 秒。
+实测时间 ≤ 约 1.3 × `t_mem` 是内存受限；实测时间在十几微秒以内（空 launch 就要 4.7 µs）是固定开销受限；其余是计算或同步受限。
+同一道题的不同用例可以属于不同类型。
+
+### bound: memory
+
+- 时间下限是 `bytes / 3.55 TB/s`，到了这个数就停手。
+- **不会更快**：换访存指令（`cp.async`、TMA bulk、`__ldg`）、软件流水、读写分 warp、每线程在途 load 超过 2 条、挪动 store 的位置、限制驻留 block 数。
+- **有用**：128 位访问（64 位慢 6%，32 位慢 35%）；一条 warp load 覆盖连续 512 字节（拆成 16 × 32 B 慢 14%，32 × 16 B 慢 161%）；
+  每线程至少 2 条 load 在途（1 条慢 7%）；block 按地址顺序访问（乱序慢 4–6%）；数据只读一遍、留在寄存器里（工作集 ≥ 64 KB 时重读慢 41% 以上）。
+- 带 block 级 barrier 时用 128 线程的 block（256 线程慢 0–8%，512 线程慢 11–48%）。
+- exp、log、warp 内 shuffle 归约在这里不占时间；`1/x`、`sqrt`、`x*sigmoid(x)` 会多 37–45%，能合并或换写法就值得。
+
+### bound: compute
+
+- 逐元素函数整卡折算的每次求值时间：exp 0.7 ps，sqrt 1.2 ps，tanh 1.4 ps，1/x 1.4 ps，log 1.8 ps，erf 2.1 ps，x*sigmoid(x) 2.3 ps；乘以求值次数，与 `t_mem` 比较。
+- 每线程寄存器 × block 线程数不能超过 65536（否则 launch 失败）；静态 `__shared__` 上限 48 KiB。
+- 带 barrier 的 kernel 对 block 大小敏感：128 线程最稳，512 线程慢 11–48%。
+- 张量核、TMA / mbarrier 流水这类做法的收益数字都来自上游在 H100 / B200 上的测量，本页没有对应的 H20 数据：按「未在 H20 验证」对待，先用探针或一次评测确认。
+
+### bound: overhead
+
+- 空 launch 4.7 µs；同一次调用里第二次 launch 再加 1.5 µs；一次阻塞的 32 字节 D2H 拷贝 11.3 µs；每个 block 约 0.6 ns（3 万个 block 是 24 µs，26 万个是 162 µs）。
+- 所以：去掉一次 D2H 值 11 µs，合并一次 launch 值 1.5 µs 左右（PDL 的上限也是这个数），grid 压到几千个 block 以内。
+- 1 MB、4 MB 的冷拷贝是 6.9、8.3 µs，已经贴着 launch 下限；这类用例只剩「少发 launch、少同步、grid 小」可做。
 
 ## 通用探针：由数据得出的规则
 

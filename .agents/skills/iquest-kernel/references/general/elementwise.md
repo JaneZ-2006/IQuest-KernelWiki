@@ -1,3 +1,4 @@
+<!-- kind: operator-guide; trust: mixed; scope: 逐元素算子 -->
 # 逐元素映射
 
 关键词 `activation` `ELU` `GELU` `sigmoid` `float4` `bandwidth plateau` `MUFU`

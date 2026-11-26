@@ -1,4 +1,4 @@
-<!-- tags: any, reduction, elementwise; symptoms: branch-loop; sm90: yes; evidence: mixed -->
+<!-- tags: any, reduction, elementwise; symptoms: branch-loop; sm90: yes; evidence: mixed; bound: compute; role: technique; needs: none; h20: untested -->
 # strided_loop_static_trip_guard：「线程不够就多绕几圈」的循环，用编译期圈数 + 运行时 guard 得到直线 SASS
 
 **适用** 每线程的跨步循环 `for (o = threadIdx.x; o < n; o += kThreads)`（跨 warp 约化的写回、epilogue 写回、输出数多于线程数时多绕一圈），循环体是 load / store / 约化，且 n 有编译期上界（模板参数 / `constexpr` tile 数）。

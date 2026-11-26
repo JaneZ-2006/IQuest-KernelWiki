@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention, any; symptoms: spill, reg-pressure; sm90: sm_90a; evidence: neutral -->
+<!-- tags: gemm, attention, any; symptoms: spill, reg-pressure; sm90: sm_90a; evidence: neutral; bound: compute; role: diagnostic; needs: tensor-core; h20: untested -->
 # warp_specialization：producer/consumer warpgroup 分工，用 `setmaxnreg` 在 CTA 内挪寄存器预算
 
 **适用** CTA ≥ 256 线程、warpgroup 角色不对称（一组搬数据，其余计算），且 consumer 的寄存器工作集超过 `floor(65536 / blockDim)`。

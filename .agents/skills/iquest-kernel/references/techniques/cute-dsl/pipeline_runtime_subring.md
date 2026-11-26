@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention, fp8-quant; symptoms: sync-stall; sm90: yes; evidence: static -->
+<!-- tags: gemm, attention, fp8-quant; symptoms: sync-stall; sm90: yes; evidence: static; bound: compute; role: technique; needs: async-pipeline; h20: untested -->
 # pipeline_runtime_subring：把「所有 consumer 挂在同一个 arrive 计数上」的 TMA 流水拆成每个 warpgroup 一条独立子环，用运行期下标切 barrier 子区间
 
 **适用** 一个 producer warp 给 N 个计算 warpgroup 供数，原先所有 WG 等同一个 stage 的同一对 barrier（快的等慢的），想让第 i 个 WG 在第 k 轮读 stage `(k + phase_i) % STAGE`，错开相位。

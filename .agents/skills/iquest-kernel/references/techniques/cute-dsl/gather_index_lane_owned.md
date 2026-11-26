@@ -1,4 +1,4 @@
-<!-- tags: gather-select, attention; symptoms: spill, load-sink, reg-pressure; sm90: yes; evidence: gain -->
+<!-- tags: gather-select, attention; symptoms: spill, load-sink, reg-pressure; sm90: yes; evidence: gain; bound: memory, compute; role: technique; needs: none; h20: untested -->
 # gather_index_lane_owned：gather 的 N 个行下标分给 N 个 lane 各持一个，取行时用 `shfl.sync.idx` 广播
 
 **适用** 一个 warp 要按下标 gather N 行（稀疏注意力的 top-k KV、MoE token 路由、任何 `x[idx[i]]`），下标本身来自一次 gmem load。

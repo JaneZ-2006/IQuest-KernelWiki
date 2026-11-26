@@ -1,4 +1,4 @@
-<!-- tags: attention, gather-select, elementwise; symptoms: slow-math; sm90: yes; evidence: gain -->
+<!-- tags: attention, gather-select, elementwise; symptoms: slow-math; sm90: yes; evidence: gain; bound: compute; role: technique; needs: none; h20: untested -->
 # threshold_bitmap_predicate_select：连续列区间的掩码用「两字阈值位图 + 每列位测试」，逐列的整数比较变成 `R2P` + 谓词 `FSEL`
 
 **适用** 每线程持有一组固定的列（列号是编译期常量 `c = 0..K-1`），有效列是一个连续区间 `base + c >= thr`（因果掩码、长度掩码之类），该段受发射数限制而不是受访存或 `MUFU` 限制。

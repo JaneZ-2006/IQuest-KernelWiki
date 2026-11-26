@@ -1,4 +1,4 @@
-<!-- tags: attention, gemm; symptoms: smem-conflict; sm90: sm_90a; evidence: static -->
+<!-- tags: attention, gemm; symptoms: smem-conflict; sm90: sm_90a; evidence: static; bound: compute; role: technique; needs: tensor-core; h20: untested -->
 # wgmma_cfrag_publish_stsm：WGMMA 的 fp32 累加器（64×N）经逐元素段后打包成 bf16，用 4 条 STSM 发布到 smem 交接面
 
 **适用** 一条 WGMMA 的结果（如 softmax 概率或其梯度）经过缩放 / 减乘广播标量 / exp2 后，要作为下游 MMA 的 A 或 B 操作数；即「真的要经 smem 转置交接」的链式 attention。

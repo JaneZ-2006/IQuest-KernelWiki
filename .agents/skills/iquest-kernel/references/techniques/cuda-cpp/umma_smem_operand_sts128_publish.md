@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention, fp8-quant; symptoms: none; sm90: idea-only; evidence: static -->
+<!-- tags: gemm, attention, fp8-quant; symptoms: none; sm90: idea-only; evidence: static; bound: compute; role: technique; needs: tensor-core; h20: untested -->
 # umma_smem_operand_sts128_publish：寄存器里算出来的 bf16 MMA 操作数，用手写 `st.shared.v4` 写成与 TMA `SWIZZLE_128B` 逐字节相同的 smem 面，再经 `fence.proxy.async` 发布给 MMA
 
 **适用** MMA 的 A（或 B）操作数不是 TMA 搬进来的，而是 warpgroup 在寄存器里算出来的（逐元素变换、在线量化、上游 MMA 的结果），要通过和 TMA 面相同的 K-major SW128 描述符喂给下一条 MMA。

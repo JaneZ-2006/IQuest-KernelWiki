@@ -31,6 +31,8 @@ description: 为 IQuest Kernel Competition 查找 NVIDIA H20 上的 CUDA C++、T
 | 矩阵乘 / GEMM + 激活 / 精度选择 / 量化 GEMM | [稠密矩阵乘](references/general/gemm.md) |
 | 小用例 / launch 开销 / 评测口径 / 无 NCU 的测量 / Run 探针 | [小用例的固定开销与测量方法](references/general/fixed-overhead.md) |
 
+每页第一行的注释是它的分类：参考页是 `kind`（用途）和 `trust`（可信度），技巧页另有 `bound`（针对的瓶颈：overhead / memory / compute）、`role`、`needs`（前提）和 `h20`（评测机探针的结论）。可信度从高到低是 `rule` > `h20-measured` > `mixed` > `spec` / `extracted` > `upstream-measured`；**上游页面与评测机实测冲突时，以实测为准**。全部页面按可信度和用途排的总表在 [知识目录](references/catalog.md)。先按 [H20 评测机实测](references/h20-probe.md) 的「按瓶颈类型取舍」判断当前解属于哪种瓶颈，再只读针对该瓶颈的页面。
+
 已经有 SASS 或寄存器读数、要找具体写法时，读 [技巧页索引](references/techniques/index.md)：约一百个单页技巧，每页是症状、可照抄的写法、SASS 判据、上游数字和陷阱。先看索引里的「profile 症状」和「上游证据」两列，再只读对得上的页。
 
 需要已有实现、PR 改动或测量记录时，跟随算子页末尾的「优化案例」。先比对上游的 shape、精度、硬件和软件版本，再选一条适合当前瓶颈的做法。

@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention; symptoms: slow-math, branch-loop, sync-stall; sm90: idea-only; evidence: mixed -->
+<!-- tags: gemm, attention; symptoms: slow-math, branch-loop, sync-stall; sm90: idea-only; evidence: mixed; bound: compute; role: technique; needs: tensor-core; h20: untested -->
 # umma_issue_chain_precomputed_desc：mbarrier 环形流水的消费循环按环深 S（或 lcm(S, P)）展开，让 stage 号、barrier 地址、phase 变成编译期常量，去掉每拍的 `% S` 除法
 
 **适用** TMA → MMA 的操作数环（S 个槽，每槽一对 full / empty mbarrier）的消费侧 K 循环；尤其是 S 不是 2 的幂、每轮消费 P 次 load 且 S ∤ P 的情况。

@@ -1,4 +1,4 @@
-<!-- tags: attention, gemm; symptoms: sync-stall; sm90: yes; evidence: gain -->
+<!-- tags: attention, gemm; symptoms: sync-stall; sm90: yes; evidence: gain; bound: compute; role: technique; needs: async-pipeline; h20: untested -->
 # persistent_tile_loop_ring_continuity：每 SM 一个常驻 CTA 按静态表走多个 tile，mbarrier ring 跨 tile 不复位，下一 tile 的操作数在本 tile 的供给环内提前发出
 
 **适用** warp 专门化的 TMA/mbarrier kernel（1 个 copy-producer warp + 若干 consumer warpgroup），tile 数远大于 SM 数，原来「一个 CTA 做一个 tile 就退出」，每个 tile 都付一次 CTA prologue（描述符预取、mbarrier 初始化、第一个操作数的暴露 load、`setmaxnreg` 分档）。

@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention, fp8-quant; symptoms: smem-conflict; sm90: yes; evidence: mixed -->
+<!-- tags: gemm, attention, fp8-quant; symptoms: smem-conflict; sm90: yes; evidence: mixed; bound: compute; role: technique; needs: tensor-core; h20: untested -->
 # smem_sw64_row_face_store_width：lane = 行、行距 64 B 的 `SWIZZLE_64B` 暂存面，每个 lane 每次要写满 16 B，逐字窄写是 4 路 bank 冲突
 
 **适用** 16 位数据的输出暂存面，布局为 lane = 行、行距 64 B（每行 32 个 16 位元素 = 一个 64 B 的 TMA box 行）、`SWIZZLE_64B`，写完交给 TMA store。

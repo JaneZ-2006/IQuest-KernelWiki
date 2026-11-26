@@ -1,4 +1,4 @@
-<!-- tags: stencil, gemm; symptoms: smem-conflict, sync-stall; sm90: yes; evidence: static -->
+<!-- tags: stencil, gemm; symptoms: smem-conflict, sync-stall; sm90: yes; evidence: static; bound: compute; role: technique; needs: async-pipeline; h20: untested -->
 # tma_ndim_oob_zerofill：多维 TMA `.tile` 描述符逐轴越界填零——滑窗的 halo 交给硬件，consumer 不写 mask
 
 **适用** 从 N 维张量按滑动窗口取 tile（卷积 / stencil 类 implicit GEMM），越界位置应为 0，且已经在用 TMA 载入。是 `tma_im2col` 在老版本 DSL（条目：4.4.2）上的替代。

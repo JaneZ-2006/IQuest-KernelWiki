@@ -1,3 +1,4 @@
+<!-- kind: method; trust: h20-measured; scope: 小用例的固定开销清单与测量方法 -->
 # 小用例的固定开销与测量方法
 
 关键词 `launch` `per-case score` `wake-up` `spin barrier` `PDL` `host pointer` `noise` `Run probe`

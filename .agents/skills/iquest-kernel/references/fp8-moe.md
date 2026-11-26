@@ -1,3 +1,4 @@
+<!-- kind: operator-guide; trust: upstream-measured; scope: 正式题 fp8-moe 的优化起点 -->
 # FP8 MoE
 
 关键词 `routed experts` `grouped GEMM` `WGMMA` `FP8 E4M3` `block scale` `silu_and_mul` `scatter` `combine`

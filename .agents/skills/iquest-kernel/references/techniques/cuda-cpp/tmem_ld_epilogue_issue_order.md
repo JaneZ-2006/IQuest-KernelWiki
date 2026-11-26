@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention; symptoms: sync-stall, load-sink; sm90: partial; evidence: neutral -->
+<!-- tags: gemm, attention; symptoms: sync-stall, load-sink; sm90: partial; evidence: neutral; bound: memory, compute; role: diagnostic; needs: tensor-core; h20: untested -->
 # tmem_ld_epilogue_issue_order：分块 epilogue 里「读回 / 转换 / `st.shared` / `fence.proxy.async` / 会合 / TMA store」的硬顺序边，以及源码重排在 SASS 里到底留下什么
 
 **适用** 分块 epilogue：寄存器结果 → 转换 → 写 smem 暂存槽 → 一个线程用 TMA store（`cp.async.bulk.tensor` S2G）写回 gmem，槽循环复用。

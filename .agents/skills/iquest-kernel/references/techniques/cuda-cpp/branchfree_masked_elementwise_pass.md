@@ -1,4 +1,4 @@
-<!-- tags: elementwise, attention, any; symptoms: smem-conflict, sync-stall, slow-math; sm90: yes; evidence: mixed -->
+<!-- tags: elementwise, attention, any; symptoms: smem-conflict, sync-stall, slow-math; sm90: yes; evidence: mixed; bound: compute; role: technique; needs: none; h20: untested -->
 # branchfree_masked_elementwise_pass：带 mask 的逐元素段——smem 标量读移到条件外、对乘积做 select、只依赖标量的因子链写在等待之前
 
 **适用** 对寄存器里的一段元素算 `y_e = mask(r,e) ? phi(r,e) * x_e : 0`，`phi` 只依赖 smem 里的行/列标量（如 `ex2(rowA[r] + colA[e]) * colB[e]`）；第三条杠杆只在该段前面有 mbarrier 等待时才有。

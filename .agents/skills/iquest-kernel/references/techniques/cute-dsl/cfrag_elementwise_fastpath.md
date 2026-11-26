@@ -1,4 +1,4 @@
-<!-- tags: attention, gemm; symptoms: slow-math, load-sink; sm90: sm_90a; evidence: neutral -->
+<!-- tags: attention, gemm; symptoms: slow-math, load-sink; sm90: sm_90a; evidence: neutral; bound: memory, compute; role: diagnostic; needs: tensor-core; h20: untested -->
 # cfrag_elementwise_fastpath：WGMMA 累加器上的逐元素段压到每元素 1 FFMA + 1 EX2 + 0.5 F2FP
 
 **适用** 两次 WGMMA 之间对 f32 累加器（C-fragment）做「缩放 − 行广播统计量 → `exp2` → f32→f16 喂下一个 RS WGMMA」的注意力类 kernel。

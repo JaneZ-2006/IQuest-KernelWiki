@@ -1,4 +1,4 @@
-<!-- tags: gather-select, attention, gemm; symptoms: sync-stall, load-sink; sm90: yes; evidence: mixed -->
+<!-- tags: gather-select, attention, gemm; symptoms: sync-stall, load-sink; sm90: yes; evidence: mixed; bound: memory, compute; role: technique; needs: async-pipeline; h20: untested -->
 # cp_async_mbarrier_ring：`cp.async` 落地后由硬件直接 arrive 到 mbarrier，生产者不阻塞、整个环深同时在途
 
 **适用** 生产者线程用 `cp.async` 往多级 smem 环里供数、消费者线程逐级消费的 kernel（warp 专职化的 gather + 计算）。

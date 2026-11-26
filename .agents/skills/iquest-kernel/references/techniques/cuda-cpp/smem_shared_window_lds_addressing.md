@@ -1,4 +1,4 @@
-<!-- tags: any; symptoms: smem-conflict, load-sink; sm90: yes; evidence: gain -->
+<!-- tags: any; symptoms: smem-conflict, load-sink; sm90: yes; evidence: gain; bound: memory, compute; role: technique; needs: none; h20: untested -->
 # smem_shared_window_lds_addressing：动态共享内存的基址不要经 `uintptr_t` 对齐，否则读写退化成通用寻址 `LD.E` / `ST.E`
 
 **适用** 用 `extern __shared__` 动态共享内存、手工对齐基址后再切出若干子区域（索引表、`float4` 缓冲）的任何 kernel。

@@ -1,4 +1,4 @@
-<!-- tags: attention, gemm, gather-select; symptoms: sync-stall; sm90: yes; evidence: mixed -->
+<!-- tags: attention, gemm, gather-select; symptoms: sync-stall; sm90: yes; evidence: mixed; bound: compute; role: technique; needs: async-pipeline; h20: untested -->
 # handoff_sync_choice：producer→consumer 的流式供给用 mbarrier 逐 stage 流水，全员会合的 NamedBarrier 只留给一次性交接
 
 **适用** warp 专门化 kernel 里 producer 一 stage 一 stage 搬运 KV/操作数流、consumer 逐 stage 消费；要决定交接用 `barrier.sync`（具名 barrier 全员到齐）还是 `mbarrier`。

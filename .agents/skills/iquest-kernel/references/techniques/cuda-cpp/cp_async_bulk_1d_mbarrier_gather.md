@@ -1,4 +1,4 @@
-<!-- tags: gather-select, attention, gemm, any; symptoms: load-sink, sync-stall; sm90: yes; evidence: static -->
+<!-- tags: gather-select, attention, gemm, any; symptoms: load-sink, sync-stall; sm90: yes; evidence: static; bound: memory, compute; role: technique; needs: async-pipeline; h20: untested -->
 # cp_async_bulk_1d_mbarrier_gather：不用 tensor map 的 1D bulk 异步拷贝，按索引表逐行 gather 进 mbarrier 记账的 smem 环
 
 **适用** 「按索引表把整行搬进 smem」的供数：每行 ≥ 16 B 连续、目的地线性、tensor map 的 box 框不住（行号来自另一张表）。把每线程 LDG→STS（或每线程 16 B 的 `cp.async`）换成每行一条按字节计数的 bulk 拷贝。

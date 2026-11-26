@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention; symptoms: branch-loop, sync-stall; sm90: partial; evidence: mixed -->
+<!-- tags: gemm, attention; symptoms: branch-loop, sync-stall; sm90: partial; evidence: mixed; bound: compute; role: technique; needs: tensor-core; h20: untested -->
 # umma_issue_form：单线程发射角色怎么选出那一个线程——`lane == 0` 分支 vs `elect.sync`，以及它在 SASS 和发射节奏上的差别
 
 **适用** warp-specialized kernel 里「只让一个线程发」的角色：TMA / bulk copy producer（`cp.async.bulk(.tensor)`），在 sm_100 上还有 MMA issuer。

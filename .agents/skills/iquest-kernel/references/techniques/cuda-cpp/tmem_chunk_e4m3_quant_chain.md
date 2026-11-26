@@ -1,4 +1,4 @@
-<!-- tags: fp8-quant, gemm; symptoms: slow-math, branch-loop, load-sink; sm90: partial; evidence: mixed -->
+<!-- tags: fp8-quant, gemm; symptoms: slow-math, branch-loop, load-sink; sm90: partial; evidence: mixed; bound: memory, compute; role: technique; needs: tensor-core; h20: untested -->
 # tmem_chunk_e4m3_quant_chain：分块「amax → UE8M0 scale 字节 → e4m3 打包 → 宽写」链里，用三条整数指令代替 `div.rn.f32` 算 scale，让整段变成无分支直线代码
 
 **适用** 每 32 个 f32 一块做 FP8（e4m3）量化、每块一个 2 的幂 scale 字节（UE8M0）的 epilogue；FP8 量化类算子。

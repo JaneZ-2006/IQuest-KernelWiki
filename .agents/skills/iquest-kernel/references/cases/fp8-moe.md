@@ -1,3 +1,4 @@
+<!-- kind: case-study; trust: upstream-measured; scope: 正式题 fp8-moe 的上游实现与 PR 案例 -->
 # FP8 MoE 优化案例
 
 ## vLLM #16753 和 SGLang #5196 的 H20 分组 GEMM 配置

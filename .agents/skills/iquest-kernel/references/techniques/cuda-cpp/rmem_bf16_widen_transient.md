@@ -1,4 +1,4 @@
-<!-- tags: elementwise, reduction, attention, fp8-quant; symptoms: reg-pressure, spill; sm90: yes; evidence: neutral -->
+<!-- tags: elementwise, reduction, attention, fp8-quant; symptoms: reg-pressure, spill; sm90: yes; evidence: neutral; bound: compute; role: diagnostic; needs: none; h20: untested -->
 # rmem_bf16_widen_transient：bf16→f32 加宽要「每次使用处现加宽」，阻止编译器合并/外提加宽而常驻 f32 副本
 
 **适用** 线程把一行 bf16 以打包字（一个 `uint32_t` 装两个 bf16）留在寄存器里，同一份数据在两处使用（中间隔着 warp 约化），或有每轮循环都用的不变量（权重 w）。典型：RMSNorm / 归一化类。

@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention, any; symptoms: sync-stall; sm90: yes; evidence: mixed -->
+<!-- tags: gemm, attention, any; symptoms: sync-stall; sm90: yes; evidence: mixed; bound: compute; role: technique; needs: async-pipeline; h20: untested -->
 # pipeline_tma_producer_try_acquire_lookahead：TMA / bulk 生产者发完一拍后，用 `test_wait` 提前探一次下一拍要等的 empty，探到就跳过阻塞等待
 
 **适用** mbarrier 环的生产者每拍都在阻塞等待上付一次「查询往返」，而 empty 通常早已释放。

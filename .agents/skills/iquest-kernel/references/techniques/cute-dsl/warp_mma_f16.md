@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention; symptoms: smem-conflict; sm90: yes; evidence: static -->
+<!-- tags: gemm, attention; symptoms: smem-conflict; sm90: yes; evidence: static; bound: compute; role: starter; needs: none; h20: untested -->
 # warp_mma_f16：单 warp 的 fp16/bf16 张量核乘法（`mma.sync` m16n8k8 / m16n8k16），含链式 MMA 的寄存器内衔接
 
 **适用** tile 的 M < 64，或一个 CTA 里各 warp 要各算一块互不相关的小矩阵；以及「MMA → 短逐元素段 → MMA」的链式数据流。

@@ -1,4 +1,4 @@
-<!-- tags: elementwise, gemm, attention, fp8-quant; symptoms: slow-math; sm90: partial; evidence: static -->
+<!-- tags: elementwise, gemm, attention, fp8-quant; symptoms: slow-math; sm90: partial; evidence: static; bound: compute; role: technique; needs: none; h20: untested -->
 # cvt_f32x2_bf16x2_pack_into_r2t_fragment：相邻两个 f32 用一条 `cvt.rn.bf16x2.f32` 直接打成一个 32 位字
 
 **适用** 逐元素代码的 f32 输出要以 bf16 形式进入按 32 位槽消费的寄存器组（条目列举：`stmatrix` 的源、`st.shared.v4` 的源、`tcgen05.st` 的源）。

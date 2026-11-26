@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention; symptoms: none; sm90: sm_90a; evidence: static -->
+<!-- tags: gemm, attention; symptoms: none; sm90: sm_90a; evidence: static; bound: compute; role: starter; needs: none; h20: untested -->
 # wgmma_ss_min_gemm：不带 TMA / mbarrier 的最小 bf16 WGMMA SS GEMM（含 swizzled smem 布局的构造）
 
 **适用** 想先把「GEMM 数学路径」单独跑通再接数据搬运流水；或只需要 swizzled smem 布局的构造配方。A、B 都在 smem，fp32 累加。

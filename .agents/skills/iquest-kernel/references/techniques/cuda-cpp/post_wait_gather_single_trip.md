@@ -1,4 +1,4 @@
-<!-- tags: gather-select, attention, reduction, any; symptoms: load-sink; sm90: yes; evidence: mixed -->
+<!-- tags: gather-select, attention, reduction, any; symptoms: load-sink; sm90: yes; evidence: mixed; bound: memory; role: technique; needs: none; h20: untested -->
 # post_wait_gather_single_trip：依赖等待之后的 gather，把每块的 33 个相互独立的 load 作为一批发出，只付一次内存往返
 
 **适用** 一个 warp 每块要读一份逐 lane 的元数据（一对 f32）**和** 32 行按 lane 广播地址 gather 的数据，再做 warp 归约（`SHFL.BFLY` / `FMNMX`）+ 加权累加；典型是 PDL 的 `griddepcontrol.wait` 之后，也适用于任何「元数据 → 归约 → 数据」的两趟写法。

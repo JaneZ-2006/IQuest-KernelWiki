@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention, stencil, any; symptoms: none; sm90: yes; evidence: static -->
+<!-- tags: gemm, attention, stencil, any; symptoms: none; sm90: yes; evidence: static; bound: compute; role: technique; needs: async-pipeline; h20: untested -->
 # tma_param_desc_inline_ptx：内联 PTX 发 tensor-map TMA 时，`[tmap]` 直接取 `__grid_constant__` kernel 参数的地址，省掉 gmem 拷贝和 tensormap fence
 
 **适用** 用内联 PTX 写 `cp.async.bulk.tensor`（TMA 多维搬运）的 kernel，且描述符在 launch 前就定好、整个 launch 期间不变。

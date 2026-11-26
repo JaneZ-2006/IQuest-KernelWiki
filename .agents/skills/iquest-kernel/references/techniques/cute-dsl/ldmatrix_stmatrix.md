@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention; symptoms: smem-conflict, spill; sm90: yes; evidence: mixed -->
+<!-- tags: gemm, attention; symptoms: smem-conflict, spill; sm90: yes; evidence: mixed; bound: compute; role: technique; needs: tensor-core; h20: untested -->
 # ldmatrix_stmatrix：16-bit smem 面与 MMA 片段之间只用 `ldmatrix` / `stmatrix`（LDSM / STSM）搬运，不逐元素 LDS/STS
 
 **适用** f16 / bf16 的 smem 面要按某个 tiled MMA 的片段顺序读进寄存器（喂 A/B，或与累加器逐元素对齐做减法、乘系数），或把 warp 级 `mma.sync` 的 C 片段窄化后写回。

@@ -1,4 +1,4 @@
-<!-- tags: any; symptoms: none; sm90: yes; evidence: static -->
+<!-- tags: any; symptoms: none; sm90: yes; evidence: static; bound: any; role: helper; needs: none; h20: untested -->
 # mbarrier_helpers：其它技巧页里用到的 mbarrier / bulk copy 辅助函数的定义
 
 **适用** 其它技巧页的代码片段调用了 `smem_u32`、`mbar_init`、`mbar_arrive`、`mbar_arrive_expect_tx`、`mbar_wait`、`mbar_try_wait`、`bulk_g2s` 而没有给出定义时，用这一页的定义。

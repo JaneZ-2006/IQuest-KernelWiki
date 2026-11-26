@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention; symptoms: sync-stall; sm90: yes; evidence: neutral -->
+<!-- tags: gemm, attention; symptoms: sync-stall; sm90: yes; evidence: neutral; bound: compute; role: diagnostic; needs: async-pipeline; h20: untested -->
 # tma_refill_post_wait_hoist：TMA producer 把下一拍的地址 / 坐标 / tx 字节数在 empty wait 之前算好，并用空的 `asm volatile("" : "+r"(v))` 钉住，防止编译器把它们沉回 wait 之后
 
 **适用** warp-specialized 的 TMA → consumer 环形流水（rolled 循环、stage 或 box 行数是运行时值），producer 真的在等 empty、refill 段在关键路径上。

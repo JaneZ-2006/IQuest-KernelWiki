@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention, gather-select, any; symptoms: branch-loop, sync-stall, slow-math; sm90: yes; evidence: mixed -->
+<!-- tags: gemm, attention, gather-select, any; symptoms: branch-loop, sync-stall, slow-math; sm90: yes; evidence: mixed; bound: compute; role: technique; needs: async-pipeline; h20: untested -->
 # mbarrier_ring_rolled_loop：S 槽 mbarrier 环的生产者/消费者循环——保持滚动（`#pragma unroll 1` + 运行时 stage/phase）还是让编译器展开
 
 **适用** TMA / bulk 拷贝 → mbarrier 环的生产者和消费者循环，trip count 是运行时值或很大。

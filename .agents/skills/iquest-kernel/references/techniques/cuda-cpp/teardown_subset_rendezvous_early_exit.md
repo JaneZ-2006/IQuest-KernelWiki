@@ -1,4 +1,4 @@
-<!-- tags: any, gemm, attention; symptoms: sync-stall; sm90: idea-only; evidence: static -->
+<!-- tags: any, gemm, attention; symptoms: sync-stall; sm90: idea-only; evidence: static; bound: compute; role: technique; needs: async-pipeline; h20: untested -->
 # teardown_subset_rendezvous_early_exit：收尾的会合只让相关的 warp 参加（具名 barrier 计数只覆盖子集），其余角色做完自己的事直接退出
 
 **适用** 按 warp 分角色的 kernel，尾部有一个全 CTA 的 `__syncthreads()`，而它存在的唯一理由只涉及其中一部分 warp（条目里是「读过 TMEM 的 warp 都读完了才能 `tcgen05.dealloc`」）。

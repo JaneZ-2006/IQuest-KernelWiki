@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention; symptoms: smem-conflict; sm90: sm_90a; evidence: static -->
+<!-- tags: gemm, attention; symptoms: smem-conflict; sm90: sm_90a; evidence: static; bound: compute; role: technique; needs: tensor-core; h20: untested -->
 # flat_tv_r2s_cfrag：用平坦 smem 布局 + 平坦 TV copy 把 WGMMA 的 C 片段以每线程一条 128-bit STS、零 bank 冲突写入共享内存
 
 **适用** 一个 warpgroup 的 FP32 累加器片段（WGMMA C-frag）要落到 smem，再由同 kernel 的另一段代码（或后续 kernel）读回；两端必须共用同一布局。

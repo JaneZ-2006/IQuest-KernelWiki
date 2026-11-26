@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention; symptoms: sync-stall; sm90: sm_90a; evidence: mixed -->
+<!-- tags: gemm, attention; symptoms: sync-stall; sm90: sm_90a; evidence: mixed; bound: compute; role: technique; needs: tensor-core, async-pipeline; h20: untested -->
 # wgmma_deferred_wait：WGMMA 的 commit/wait 阶梯，把逐元素段藏进还在飞的 GEMM 里
 
 **适用** 主循环是 GEMM → 逐元素 → GEMM → … 的链（attention 的 QK → softmax → PV 等），每个 GEMM 后面都紧跟 `wait_group(0)`。

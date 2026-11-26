@@ -1,4 +1,4 @@
-<!-- tags: gather-select, attention; symptoms: spill, load-sink, reg-pressure; sm90: yes; evidence: static -->
+<!-- tags: gather-select, attention; symptoms: spill, load-sink, reg-pressure; sm90: yes; evidence: static; bound: memory, compute; role: technique; needs: none; h20: untested -->
 # cp_async_predicated_zfill：`cp.async` 的 src-size 操作数让无效行由硬件写 0 且不读源，趟数改成运行时值
 
 **适用** 按行 gather 的行集合里混有无效行（下标 `-1`、或有效行数小于容量），现在的做法是把无效行夹到某个合法行照搬、再在消费侧用掩码抹掉。

@@ -1,4 +1,4 @@
-<!-- tags: stencil, gemm; symptoms: smem-conflict, sync-stall; sm90: yes; evidence: static -->
+<!-- tags: stencil, gemm; symptoms: smem-conflict, sync-stall; sm90: yes; evidence: static; bound: compute; role: technique; needs: async-pipeline; h20: untested -->
 # tma_im2col：SM90 TMA 的 im2col 模式——硬件做滑窗 gather，越界位置由 TMA 单元直接填 0
 
 **适用** 从 N 维张量按**滑动窗口**取 tile 喂给张量核（卷积类 implicit GEMM），窗口会越界且越界处应为 0。

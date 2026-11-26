@@ -1,3 +1,4 @@
+<!-- kind: operator-guide; trust: upstream-measured; scope: 正式题 isa-indexer 的优化起点 -->
 # ISA indexer
 
 关键词 `indexer` `sparse attention` `score tile` `top-k` `bitonic` `radix select` `tie break`

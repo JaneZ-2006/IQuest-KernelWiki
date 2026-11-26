@@ -1,4 +1,4 @@
-<!-- tags: any; symptoms: smem-conflict, load-sink, slow-math; sm90: yes; evidence: neutral -->
+<!-- tags: any; symptoms: smem-conflict, load-sink, slow-math; sm90: yes; evidence: neutral; bound: memory, compute; role: diagnostic; needs: none; h20: untested -->
 # tri_forward_subst_shfl：小三角块的串行前代——每 lane 用 `LDS.128` 常驻自己那一行，`SHFL.IDX` 广播打包字，依赖链上只剩 FFMA/FSEL
 
 **适用** 16-bit smem 面上 8×8 / 16×16 **单位下三角块**的就地求解/求逆 `(I + A) X = I`，以及任何「逐行依赖的小递推，操作数在共享内存里」的段：矩阵指令接不了，唯一的杠杆是把每步的操作数从 smem 搬到寄存器 + 跨 lane 广播。

@@ -1,4 +1,4 @@
-<!-- tags: reduction, attention; symptoms: none; sm90: partial; evidence: static -->
+<!-- tags: reduction, attention; symptoms: none; sm90: partial; evidence: static; bound: compute; role: technique; needs: none; h20: untested -->
 # rmem_materialize_packed_reduce：线程内对寄存器里的一行做求和/取最大时，哪些手工改写有用、哪些是空操作
 
 **适用** 一个线程在寄存器里持有一整行 fp32（上游 `FFMA` 的输出），要在线程内约化成一个和或一个最大值（softmax 的行最大、范数的平方和）。

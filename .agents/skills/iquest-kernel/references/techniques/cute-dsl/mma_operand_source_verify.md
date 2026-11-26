@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention; symptoms: smem-conflict, spill, reg-pressure; sm90: sm_90a; evidence: static -->
+<!-- tags: gemm, attention; symptoms: smem-conflict, spill, reg-pressure; sm90: sm_90a; evidence: static; bound: compute; role: method; needs: tensor-core; h20: untested -->
 # mma_operand_source_verify：从 SASS 静态确认 WGMMA 的 A 操作数到底来自寄存器（RS）还是共享内存（SS）
 
 **适用** 设计上决定某条 GEMM 链的 A 操作数走 RS（上一条链的累加器片段留在寄存器里直接喂下一条链），需要一条可机读的验收线，而不是只看寄存器数落在预算内。

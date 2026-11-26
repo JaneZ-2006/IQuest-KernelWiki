@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention; symptoms: sync-stall; sm90: sm_90a; evidence: neutral -->
+<!-- tags: gemm, attention; symptoms: sync-stall; sm90: sm_90a; evidence: neutral; bound: compute; role: diagnostic; needs: tensor-core, async-pipeline; h20: untested -->
 # wg_exchange_face_mbarrier：同一 CTA 内 warpgroup 之间的交换面，每级一对 full/empty mbarrier，主循环里没有 CTA 级 barrier
 
 **适用** 一个 CTA 里多个数学 warpgroup 按**功能**分工（WG0 → WG1 → WG2），上游 WGMMA 的累加器要成为下游 WGMMA 的操作数，交接面是 smem 里的 16-bit swizzled 面。

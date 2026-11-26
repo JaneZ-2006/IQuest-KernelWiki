@@ -1,4 +1,4 @@
-<!-- tags: elementwise, attention, fp8-quant; symptoms: slow-math; sm90: partial; evidence: neutral -->
+<!-- tags: elementwise, attention, fp8-quant; symptoms: slow-math; sm90: partial; evidence: neutral; bound: compute; role: diagnostic; needs: none; h20: untested -->
 # mufu_f2fp_ffma2_issue_overlap：`MUFU.EX2`、`F2FP` 打包、`FFMA2` 三类指令每条占多少发射周期、依赖延迟多长、两两混发是否互相挤占——只是账本，不是杠杆
 
 **适用** 逐元素 exp2（softmax / sigmoid 类）后接 bf16x2 打包的段，想估「段下限 = MUFU 条数 × 每条周期」是否成立。

@@ -1,4 +1,4 @@
-<!-- tags: reduction, gemm, attention, gather-select; symptoms: multi-launch; sm90: yes; evidence: mixed -->
+<!-- tags: reduction, gemm, attention, gather-select; symptoms: multi-launch; sm90: yes; evidence: mixed; bound: overhead; role: technique; needs: none; h20: untested -->
 # s2g_bulk_reduce：用 `cp.reduce.async.bulk` 把一整块共享内存原子地**加**到全局内存（每 CTA 一条指令代替每线程 atomicAdd）
 
 **适用** 多个 CTA 的 fp32 / bf16 部分和要累加进**同一段 gmem**（split-K、多 CTA 共用累加区、行级 scatter-add），且 gmem 侧必须是累加而不是覆盖。只有一个写者时用普通 store，不用它。

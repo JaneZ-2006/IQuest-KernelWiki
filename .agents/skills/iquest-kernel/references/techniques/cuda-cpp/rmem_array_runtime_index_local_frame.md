@@ -1,4 +1,4 @@
-<!-- tags: any, gather-select, reduction; symptoms: spill; sm90: yes; evidence: static -->
+<!-- tags: any, gather-select, reduction; symptoms: spill; sm90: yes; evidence: static; bound: compute; role: technique; needs: none; h20: untested -->
 # rmem_array_runtime_index_local_frame：线程私有数组一旦用运行时下标读写就整个落进局部栈帧，两种改法把 STACK 清零
 
 **适用** 线程里有小表 `T a[K]`，按游标 `n++` 条件追加、再按 `for (it < n)` 读回（top-k 候选、命中列表、小缓冲）。

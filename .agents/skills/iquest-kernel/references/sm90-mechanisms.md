@@ -1,3 +1,4 @@
+<!-- kind: mechanism; trust: upstream-measured; scope: 指令级做法速查（上游在 H100 / B200 上的读数） -->
 # SM90 机制速查（摘自 ForgeKernel 知识库）
 
 关键词 `SASS` `ptxas` `PDL` `cp.async` `mma.sync` `WGMMA` `setmaxnreg` `FSEL` `MUFU` `UBLKRED` `E4M3`

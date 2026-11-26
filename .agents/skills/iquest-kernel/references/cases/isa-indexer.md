@@ -1,3 +1,4 @@
+<!-- kind: case-study; trust: upstream-measured; scope: 正式题 isa-indexer 的上游实现与 PR 案例 -->
 # ISA indexer 优化案例
 
 这些工作研究 learned sparse attention 的打分、布局与选择阶段。用正式题面核对 ISA 的打分公式、dtype、mask、索引坐标及 tie-break。

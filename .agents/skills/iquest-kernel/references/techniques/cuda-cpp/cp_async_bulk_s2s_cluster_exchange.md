@@ -1,4 +1,4 @@
-<!-- tags: attention, gemm, reduction, any; symptoms: sync-stall, smem-conflict; sm90: yes; evidence: static -->
+<!-- tags: attention, gemm, reduction, any; symptoms: sync-stall, smem-conflict; sm90: yes; evidence: static; bound: compute; role: technique; needs: async-pipeline, cluster; h20: untested -->
 # cp_async_bulk_s2s_cluster_exchange：把一段 smem 用 bulk 异步拷贝整体搬进 cluster 内另一个 CTA 的 smem（对端 mbarrier 记账）
 
 **适用** cluster 内 CTA 之间交换 KB 级的连续 smem 段，不想每线程发 `st.shared::cluster`（每条 8 B）再加一次 `barrier.cluster` 确认对端写完。

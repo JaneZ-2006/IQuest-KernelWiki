@@ -1,4 +1,4 @@
-<!-- tags: attention, reduction, elementwise; symptoms: slow-math, branch-loop; sm90: yes; evidence: mixed -->
+<!-- tags: attention, reduction, elementwise; symptoms: slow-math, branch-loop; sm90: yes; evidence: mixed; bound: compute; role: technique; needs: none; h20: untested -->
 # branch_free_select_mask：逐列有效位用谓词 + `FSEL` 做掩码，缩放折进喂 `EX2` 的 `FFMA`
 
 **适用** 带掩码的 softmax / 行约化段：每列一个有效位决定分数「保留或作废」，随后做行 max、`exp2`、行和。

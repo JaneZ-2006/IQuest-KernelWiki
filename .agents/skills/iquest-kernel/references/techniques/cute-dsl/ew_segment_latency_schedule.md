@@ -1,4 +1,4 @@
-<!-- tags: elementwise, reduction, attention, any; symptoms: reg-pressure, slow-math; sm90: yes; evidence: mixed -->
+<!-- tags: elementwise, reduction, attention, any; symptoms: reg-pressure, slow-math; sm90: yes; evidence: mixed; bound: compute; role: technique; needs: none; h20: untested -->
 # ew_segment_latency_schedule：逐元素段在等自己的依赖时，靠寄存器余量和「在途宽度」而不是源码顺序来填延迟
 
 **适用** 每个 SMSP 只有 1–4 个活跃 warp（大寄存器预算、1 CTA/SM 的 kernel）的逐元素 / 约化段：`MUFU.*`、`LDS`、或纯 `FFMA` 串行链。warp 足够多时兄弟 warp 会替你盖住延迟，本条目不适用。

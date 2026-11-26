@@ -1,4 +1,4 @@
-<!-- tags: gather-select, attention; symptoms: load-sink; sm90: yes; evidence: neutral -->
+<!-- tags: gather-select, attention; symptoms: load-sink; sm90: yes; evidence: neutral; bound: memory; role: diagnostic; needs: none; h20: untested -->
 # gather_index_prefetch：先成批读下标、再连续发起各行的取数，避免每行都等自己的下标往返
 
 **适用** gather 型供给流 `x[idx[i]]`：下标数组要先从 gmem 读出才知道取哪一行（top-k KV、token 路由、ISA indexer 之类）。

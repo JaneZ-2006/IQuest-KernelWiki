@@ -1,4 +1,4 @@
-<!-- tags: attention, gemm; symptoms: spill, reg-pressure, smem-conflict; sm90: sm_90a; evidence: neutral -->
+<!-- tags: attention, gemm; symptoms: spill, reg-pressure, smem-conflict; sm90: sm_90a; evidence: neutral; bound: compute; role: diagnostic; needs: tensor-core; h20: untested -->
 # cfrag_fused_pack_liveness：C-fragment 逐元素段的寄存器记账，以及 N 轴广播标量改成每 warp 取一次 + `shfl` 广播
 
 **适用** WGMMA 累加器（64×N warpgroup，N=128 时每线程 64 个 fp32）上的逐元素段出现 spill，或段内每元素 / 每对从 smem 取行标量（转置累加器，广播轴在 N 轴）。

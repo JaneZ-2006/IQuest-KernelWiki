@@ -1,4 +1,4 @@
-<!-- tags: any; symptoms: load-sink; sm90: yes; evidence: static -->
+<!-- tags: any; symptoms: load-sink; sm90: yes; evidence: static; bound: memory; role: technique; needs: none; h20: untested -->
 # guard_predicate_issue_distance：主循环内前向守卫分支的谓词若依赖本次迭代才取的长延迟值，把这次取数挪到上一迭代
 
 **适用** 主循环体里有 `if flag[i] != 0: 可选段` 这类前向守卫分支（SASS 里 `@!P1 BRA <skip>`），且每 SMSP 上只有 1–4 个 warp（大预算 warp 专门化 kernel 的常态）。warp 很多时别的 warp 会盖住这段延迟，本条不适用。

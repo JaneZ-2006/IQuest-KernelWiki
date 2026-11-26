@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention, fp8-quant, any; symptoms: spill, reg-pressure; sm90: sm_90a; evidence: static -->
+<!-- tags: gemm, attention, fp8-quant, any; symptoms: spill, reg-pressure; sm90: sm_90a; evidence: static; bound: compute; role: technique; needs: tensor-core; h20: untested -->
 # warp_specialization：用 `setmaxnreg` 在 warpgroup 之间按角色重新分配寄存器，让重角色不 spill
 
 **适用** warp-specialized kernel：轻角色（单线程发 TMA / MMA 的 warp，只要几十个寄存器）和重角色（epilogue / 逐元素 warpgroup，要 200+）共处一个 CTA。

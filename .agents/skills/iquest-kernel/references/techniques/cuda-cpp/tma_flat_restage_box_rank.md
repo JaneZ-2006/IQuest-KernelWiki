@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention, gather-select; symptoms: none; sm90: yes; evidence: static -->
+<!-- tags: gemm, attention, gather-select; symptoms: none; sm90: yes; evidence: static; bound: compute; role: technique; needs: async-pipeline; h20: untested -->
 # tma_flat_restage_box_rank：TMA 的 box 每维最多 256 个元素，更长的连续段拆成两维 `(256, run/256)`，地址函数不变、描述符多一维
 
 **适用** 用 tensor map TMA（`cp.async.bulk.tensor`）把一段长于 256 个元素的**连续**数据一次搬进 smem；典型是把数据先按目标地址函数在全局内存里重排成一块平铺暂存区，之后每个 stage 只是「搬一段连续字节」。

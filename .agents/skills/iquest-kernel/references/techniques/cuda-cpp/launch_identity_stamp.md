@@ -1,4 +1,4 @@
-<!-- tags: launch, any; symptoms: none; sm90: yes; evidence: static -->
+<!-- tags: launch, any; symptoms: none; sm90: yes; evidence: static; bound: overhead; role: method; needs: none; h20: untested -->
 # launch_identity_stamp：让 kernel 自己报告「跑的是哪个模板实例、以什么配置 launch 的」
 
 **适用** 模板化 kernel + 主机侧运行时分派 + `cudaLaunchKernelEx` 的 cluster / 动态 smem 配置。这是**插桩配方，不是性能杠杆**；顺带给出 cluster launch 的主机侧写法和 cluster 特殊寄存器的语义。

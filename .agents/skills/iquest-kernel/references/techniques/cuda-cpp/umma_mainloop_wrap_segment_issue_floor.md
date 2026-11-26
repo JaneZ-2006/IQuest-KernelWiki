@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention; symptoms: sync-stall; sm90: idea-only; evidence: neutral -->
+<!-- tags: gemm, attention; symptoms: sync-stall; sm90: idea-only; evidence: neutral; bound: compute; role: method; needs: tensor-core; h20: untested -->
 # umma_mainloop_wrap_segment_issue_floor：只夹住 wait 的 `%clock64` 打点法，把消费 warp 每拍的时间拆成「等待」和「wrap 段」，判断瓶颈是喂数还是发射
 
 **适用** warp-specialized 的 TMA → MMA 主循环（mbarrier 环），想知道消费 warp 每个 k-block 的周期花在等 full barrier 上，还是花在自己的指令流上。这是**测量方法 + 驻留读数**，不是加速配方。

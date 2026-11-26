@@ -1,3 +1,4 @@
+<!-- kind: operator-guide; trust: mixed; scope: 归约、归一化、前缀类算子 -->
 # 归约、归一化与前缀
 
 关键词 `norm` `argmax` `loss` `softmax` `spin barrier` `single pass` `tie break` `host pointer`

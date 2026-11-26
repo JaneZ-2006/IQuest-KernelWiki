@@ -1,4 +1,4 @@
-<!-- tags: gather-select, attention; symptoms: sync-stall, load-sink; sm90: yes; evidence: gain -->
+<!-- tags: gather-select, attention; symptoms: sync-stall, load-sink; sm90: yes; evidence: gain; bound: memory, compute; role: technique; needs: none; h20: untested -->
 # gather_producer_lead_stack：gather producer 的两个杠杆叠加——lane 持下标 × 按 stage 逐个等 empty，实测超加性
 
 **适用** warp 专门化的 gather 型 producer（稀疏注意力 top-k KV、MoE 路由）比 consumer 慢，consumer 在 mbarrier 上自旋；smem 已到上限、ring 不能再加深。

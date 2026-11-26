@@ -1,4 +1,4 @@
-<!-- tags: gemm, attention; symptoms: sync-stall, spill; sm90: sm_90a; evidence: mixed -->
+<!-- tags: gemm, attention; symptoms: sync-stall, spill; sm90: sm_90a; evidence: mixed; bound: compute; role: technique; needs: tensor-core, async-pipeline; h20: untested -->
 # wgmma_backedge_pending_group：在飞的 wgmma 组跨过动态循环回边时 ptxas 把整个函数的 HGMMA 串行化——指纹、验收与安全写法
 
 **适用** 带动态主循环的 WGMMA kernel，在改任何 `wait_group` 的深度或位置（想让循环顶部的 barrier 等待被在飞的 MMA 盖住）之后。
