@@ -1,3 +1,4 @@
+<!-- kind: constraint; trust: rule; scope: 赛制与 FAQ 1–78 要点（计分、计时与 L2、白名单、提交额度、shape 特化）+ 队内实测补充；原文见官方飞书链接 -->
 # IQuest Kernel Competition 赛制与 FAQ
 
 2026-11-27（北京时间）核对官方赛制与更新后的 FAQ（第 1–78 条）。正式题面及赛前新公告决定实际接口、语义、容差和版本。提交额度见 FAQ 第 72 条，计时和 L2 行为见第 42、66、75–76、78 条，计分见赛制 §3.5 和 FAQ 第 77 条。遇到官方材料冲突，通过官方答疑核对。 [赛制 §3–4][rules] · [FAQ 42、64、66、72、75–78][faq]
@@ -119,3 +120,18 @@ FAQ 第 19 条的端到端表述由第 42 条的 CUDA Event 口径细化。第 2
 [rules]: https://l4x826wg3c.feishu.cn/wiki/M9BFwcYVgiTF34k9eiTckLAcngT?from=from_copylink
 [faq]: https://l4x826wg3c.feishu.cn/wiki/Jk1nwWk7Pij1vNkO8FCcYVCKnog?from=from_copylink
 [platform]: https://competition.iquestlab.com/
+
+## 队内实测补充（模拟赛平台上观察到的，FAQ 没写的）
+
+规则原文只看官方链接：[赛制][rules]、[FAQ][faq]（诚信守则第 2 条：规则文档未经授权不得传播或转载，本仓库不收录全文）。下面几条是在模拟赛平台上实测的，和 FAQ 冲突时以 FAQ 为准、以平台最新行为复核。
+
+- **`<vector>` 在 FAQ 74 的白名单里，但模拟赛中带 `<vector>` 的提交被拒过**，重新确认前不要用。`<chrono>`、`<unistd.h>`、`<ctime>` 也被拒过。
+- **CuTe DSL 提交不能用 `getattr` / `hasattr`**（报 `Python introspection is not supported`），只能 import `cutlass` 系列；设备端 `cute.printf` 的输出不回显。
+- **正确性检查时输出用 `zeros_like` 分配（初始为 0），只有计时阶段才预填 1.0**（Tensara `engine/runner.py` / `utils.py`）。不要依赖预填值，例如「各 block 直接累加再减 1」。
+- **计时状态**：输入、输出都是冷的，L2 里是清理留下的脏行；普通 load 每读一行要先写回一行脏数据。读提示（`L1::no_allocate`、L2 `evict_first`）在只读为主的题上收益明显（triplet-margin 78.3 → 71.5 µs）。
+- **持久化 L2 的实测效果和副作用**：输入能和其余工作集一起放进 60 MB 时整段常驻有效（threshold 小 / 中用例 −0.5 / −1.0 µs）；放不下时整段常驻反而变慢，部分常驻（hitRatio < 1）才有收益（threshold 4K：33 MB 21.6 → 25.9，8 MB 21.6 → 20.57）；持久化区挤占普通 L2，对靠 L2 复用工作区的计算型 kernel 有害（upper-trig-matmul n=2048 89.2 → 93.1）。持久化区上限 37.5 MB，访问窗口上限 128 MB；在计时调用内改持久化区要约 23 µs，只在形状变化时改。细节与代码位置见 [技巧清单](tricks.md) M2–M4。
+- Hopper 特性在 CUDA C++ 提交里可用：`cp.async.bulk`（不需要描述符）、mbarrier、WGMMA（fp16 / e4m3 / s8）、`setmaxnreg`、PDL（`cudaLaunchKernelEx` + `griddepcontrol`）。
+- **仅为模拟赛观察，不属于正式提交指引**：直接调用 `cuTensorMapEncodeTiled` 会在加载时报 `undefined symbol`，模拟赛里经手写声明的
+  `dlopen("libcuda.so.1")` + `dlsym` 取到并编码成功。FAQ 74 的头文件名单没有 `<dlfcn.h>`，主办方也没有答复这种调用方式是否允许，
+  官方确认前正式提交不要用；需要 TMA 时用不需要描述符的 `cp.async.bulk`，或由 CuTe DSL 生成描述符。
+- 平台的逐用例时间比自租 H20 上按同一顺序测的时间低约 3 µs / 用例（launch 开销不同），大用例可直接在自租 H20 上选型，小用例只比相对快慢。

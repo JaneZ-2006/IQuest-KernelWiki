@@ -1,3 +1,4 @@
+<!-- kind: operator-guide; trust: upstream-measured; scope: 正式题 fp8-moe 的优化起点 -->
 # FP8 MoE
 
 关键词 `routed experts` `grouped GEMM` `WGMMA` `FP8 E4M3` `block scale` `silu_and_mul` `scatter` `combine`
@@ -29,3 +30,7 @@
 ## 优化案例
 
 按改动、上游实现和 H20 试法查阅 [优化案例](cases/fp8-moe.md)。
+
+## 机制线索
+
+指令级的症状与做法（含在 SM90 上不可用的项）见 [SM90 机制速查](sm90-mechanisms.md#fp8-moe)。
