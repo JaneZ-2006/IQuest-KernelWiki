@@ -34,17 +34,17 @@ Numbers are platform times unless marked "probe". Code for each item: the file n
 ## Fixed cost and finishing (small cases; any case whose time is within a few us of the `empty` floor)
 - O1 one-launch: one kernel per call where possible; a second launch costs ~1.5 us, a blocking D2H ~11 us, an allocation
   inside the call synchronises. Keep workspaces static (allocated on the first call, untimed warm-up).
-- O2 flag-finish (EXPERIMENT, practice contest only; not for formal submissions as written): reducing to one scalar
-  without a "last block": block 0 zeroes the output at its start and publishes the call's generation number
-  (st.release.gpu); every other block spins on ld.acquire.gpu for it and then red.global.adds its share.
-  triplet 128x4096 5.54 -> 4.83, 1024x1024 6.43 -> 5.6, 256x8192 12.77 -> 12.13 us (platform Submits, 2026-11-27).
-  PRECONDITION that CUDA does not guarantee: block 0 must be resident (or finished) while the others spin. An ordinary
-  launch promises neither dispatch order nor co-residency, even when the grid would fit; if the spinning blocks fill the
-  GPU before block 0 runs, the kernel hangs. Safe forms: (a) a cooperative launch (cudaLaunchCooperativeKernel, grid checked
-  against cudaOccupancyMaxActiveBlocksPerMultiprocessor x SM count; the launch fails instead of hanging), measure its
-  launch cost first; (b) staged kernels: O3, or zero the output with a tiny first kernel and let the second red.add (one
-  more launch, ~1.5 us, PDL can hide part of it). Never rely on the judge's 1.0 pre-fill: the correctness pass zero-fills
-  outputs. Where: problems/triplet-margin/best.cu `flag_start` / `flag_add` (practice version).
+- O2 ticket-finish: reducing to one scalar without a "last block". The FIRST block of the call to arrive (atomicMax of the
+  call's generation number, passed from a host-side call counter, on a claim word: it returns a smaller value exactly once
+  per call) zeroes the output and publishes the generation with st.release.gpu; every block, after its work, spins on
+  ld.acquire.gpu for that number and red.global.adds its share. A block only waits for the claim winner, which has already
+  started executing and never waits before publishing (the forward-progress argument of decoupled look-back in single-pass
+  scans), so it depends neither on dispatch order nor on co-residency. Platform: triplet 128x4096 5.54 -> 4.83-4.96,
+  1024x1024 6.43 -> 5.6-5.9, 256x8192 12.77 -> 11.9-12.1 us; same speed as the unsafe "block 0 zeroes" form, a cooperative
+  launch of that form was 0.2-0.4 us slower, a separate zeroing kernel + PDL 2-2.5 us slower (probe triplet_safe_spin.cu).
+  Do NOT use the "block 0 zeroes, the others wait for block 0" form: an ordinary launch does not guarantee block 0 runs
+  before the waiting blocks fill the GPU. Never rely on the judge's 1.0 pre-fill (the correctness pass zero-fills outputs).
+  Where: problems/triplet-margin/best.cu `flag_start` / `flag_add`.
 - O3 pdl-second-kernel: when a nonlinear step needs complete partial results from many blocks (hinge of a split row), store
   the partials and launch the finishing kernel with programmatic dependent launch (cudaLaunchKernelEx +
   programmaticStreamSerialization; griddepcontrol.launch_dependents in the first, .wait in the second). Every in-kernel
