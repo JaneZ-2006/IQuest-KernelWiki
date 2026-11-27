@@ -1,3 +1,4 @@
+<!-- kind: case-study; trust: upstream-measured; scope: 正式题 swiglu-backward 的上游实现与 PR 案例 -->
 # SwiGLU backward 优化案例
 
 ## Liger Triton 合并两路梯度

@@ -1,3 +1,4 @@
+<!-- kind: case-study; trust: upstream-measured; scope: 正式题 batch-invariant-gqa 的上游实现与 PR 案例 -->
 # Batch-invariant GQA 优化案例
 
 ## FlashInfer #1675 固定 split-KV 与归并

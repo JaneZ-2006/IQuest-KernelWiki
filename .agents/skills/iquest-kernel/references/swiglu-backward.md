@@ -1,3 +1,4 @@
+<!-- kind: operator-guide; trust: upstream-measured; scope: 正式题 swiglu-backward 的优化起点 -->
 # SwiGLU backward
 
 关键词 `SiLU` `sigmoid` `gating` `backward` `vectorized load` `SFU`
@@ -24,3 +25,7 @@
 ## 优化案例
 
 按改动、上游实现和 H20 试法查阅 [优化案例](cases/swiglu-backward.md)。
+
+## 机制线索
+
+指令级的症状与做法（含在 SM90 上不可用的项）见 [SM90 机制速查](sm90-mechanisms.md#swiglu-backward)。
