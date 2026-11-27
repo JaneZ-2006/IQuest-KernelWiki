@@ -5,7 +5,7 @@ description: 为 IQuest Kernel Competition 查找 NVIDIA H20 上的 CUDA C++、T
 
 # IQuest Kernel
 
-处理正式比赛任务时，先读 [赛制与 FAQ](references/competition.md)，再从正式题面和 harness 获取算子语义、shape、dtype、stride、误差要求和提交接口。写实现前核对允许的语言、依赖、指令和跨调用复用范围。选择优化和提交时按官方计时与提交额度处理。
+处理正式比赛任务时，先读 [赛制与 FAQ](references/competition.md)，再从正式题面和 harness 获取算子语义、shape、dtype、stride、误差要求和提交接口。写实现前核对允许的语言、依赖、指令和跨调用复用范围。按官方计时口径做基准测试。只有候选版本通过正确性验证，且在比赛时可用的 H20 上同口径实测快于当前基线，才进行正式 Submit。
 
 | 题名 / 搜索词 | 参考页 |
 | --- | --- |
