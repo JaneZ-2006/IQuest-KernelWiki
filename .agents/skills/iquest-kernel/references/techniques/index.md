@@ -22,7 +22,9 @@
 | [cuda-cpp/branch_free_select_mask](cuda-cpp/branch_free_select_mask.md) | 逐列有效位用 select 写，不要把位转成 float 再乘加 | compute | technique | — | slow-math | yes | mixed | untested |
 | [cuda-cpp/branchfree_masked_elementwise_pass](cuda-cpp/branchfree_masked_elementwise_pass.md) | 带 mask 的逐元素段——smem 标量读移到条件外、对乘积做 select、只依赖标量的因子链写在等待之前 | compute | technique | — | slow-math, smem-conflict, sync-stall | yes | mixed | untested |
 | [cuda-cpp/cvt_f32x2_bf16x2_pack_into_r2t_fragment](cuda-cpp/cvt_f32x2_bf16x2_pack_into_r2t_fragment.md) | 相邻两个 f32 用一条 `cvt.rn.bf16x2.f32` 直接打成一个 32 位字 | compute | technique | — | slow-math | partial | static | untested |
+| [cuda-cpp/fill_gpu_one_shot_chunks](cuda-cpp/fill_gpu_one_shot_chunks.md) | 读和逻辑上的行解耦，用一次性的小 block 铺满 GPU | memory | technique | — | load-loop | yes | mixed | limited |
 | [cuda-cpp/ldg_issue_order_pin](cuda-cpp/ldg_issue_order_pin.md) | 把第一批 `LDG` 全部钉在第一个浮点消费者之前（依赖令牌 / 单趟循环） | memory | technique | — | load-sink | yes | static | limited |
+| [cuda-cpp/load_cache_hint_dirty_l2](cuda-cpp/load_cache_hint_dirty_l2.md) | 读用 `ld.global.L1::no_allocate`，避开脏 L2 的回写 | memory | technique | — | load-loop | yes | gain | confirmed |
 | [cuda-cpp/mufu_f2fp_ffma2_issue_overlap](cuda-cpp/mufu_f2fp_ffma2_issue_overlap.md) | `MUFU.EX2`、`F2FP` 打包、`FFMA2` 三类指令每条占多少发射周期、依赖延迟多长、两两混发是否互相挤占——只是账本，不是杠杆 | compute | diagnostic | — | slow-math | partial | neutral | untested |
 | [cuda-cpp/reg_chain_latency_vs_issue](cuda-cpp/reg_chain_latency_vs_issue.md) | 线程内寄存器归约链，拆多累加器之前先算账——是「依赖深度 × 延迟」受限，还是「指令条数 ÷ 发射速率」受限 | any | method | — | — | idea-only | mixed | untested |
 | [cuda-cpp/rmem_bf16_widen_transient](cuda-cpp/rmem_bf16_widen_transient.md) | bf16→f32 加宽要「每次使用处现加宽」，阻止编译器合并/外提加宽而常驻 f32 副本 | compute | diagnostic | — | reg-pressure, spill | yes | neutral | untested |
@@ -38,7 +40,9 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | [cuda-cpp/cluster_xchg_transport_ladder](cuda-cpp/cluster_xchg_transport_ladder.md) | cluster 内每个 CTA 交换一个 f32 的四种 DSMEM 传输写法、约束和 SASS 形态 | compute | technique | cluster | smem-conflict, sync-stall | yes | mixed | untested |
 | [cuda-cpp/cp_async_bulk_s2s_cluster_exchange](cuda-cpp/cp_async_bulk_s2s_cluster_exchange.md) | 把一段 smem 用 bulk 异步拷贝整体搬进 cluster 内另一个 CTA 的 smem（对端 mbarrier 记账） | compute | technique | async-pipeline, cluster | smem-conflict, sync-stall | yes | static | untested |
+| [cuda-cpp/fill_gpu_one_shot_chunks](cuda-cpp/fill_gpu_one_shot_chunks.md) | 读和逻辑上的行解耦，用一次性的小 block 铺满 GPU | memory | technique | — | load-loop | yes | mixed | limited |
 | [cuda-cpp/ldg_issue_order_pin](cuda-cpp/ldg_issue_order_pin.md) | 把第一批 `LDG` 全部钉在第一个浮点消费者之前（依赖令牌 / 单趟循环） | memory | technique | — | load-sink | yes | static | limited |
+| [cuda-cpp/load_cache_hint_dirty_l2](cuda-cpp/load_cache_hint_dirty_l2.md) | 读用 `ld.global.L1::no_allocate`，避开脏 L2 的回写 | memory | technique | — | load-loop | yes | gain | confirmed |
 | [cuda-cpp/merge_face_lds128_read_map](cuda-cpp/merge_face_lds128_read_map.md) | lane-major 写入（每 lane 8 B）、换线程映射后一次读 16 B 的 smem 交换面，怎么算并消掉读侧 bank 冲突 | compute | technique | — | smem-conflict | yes | mixed | untested |
 | [cuda-cpp/post_wait_gather_single_trip](cuda-cpp/post_wait_gather_single_trip.md) | 依赖等待之后的 gather，把每块的 33 个相互独立的 load 作为一批发出，只付一次内存往返 | memory | technique | — | load-sink | yes | mixed | untested |
 | [cuda-cpp/reg_chain_latency_vs_issue](cuda-cpp/reg_chain_latency_vs_issue.md) | 线程内寄存器归约链，拆多累加器之前先算账——是「依赖深度 × 延迟」受限，还是「指令条数 ÷ 发射速率」受限 | any | method | — | — | idea-only | mixed | untested |
@@ -98,9 +102,11 @@
 | [cuda-cpp/cta_pair_consumer_peek](cuda-cpp/cta_pair_consumer_peek.md) | `mbarrier.try_wait` 式的非阻塞 peek 只在「后面确实还有一次等待」时才发 | compute | technique | cluster | sync-stall | partial | gain | untested |
 | [cuda-cpp/cvt_f32x2_bf16x2_pack_into_r2t_fragment](cuda-cpp/cvt_f32x2_bf16x2_pack_into_r2t_fragment.md) | 相邻两个 f32 用一条 `cvt.rn.bf16x2.f32` 直接打成一个 32 位字 | compute | technique | — | slow-math | partial | static | untested |
 | [cuda-cpp/elect_one](cuda-cpp/elect_one.md) | 用 `elect.sync` 选出唯一线程去发「每 CTA / 每 warp 只能发一次」的指令 | compute | technique | — | sync-stall | yes | static | untested |
+| [cuda-cpp/fill_gpu_one_shot_chunks](cuda-cpp/fill_gpu_one_shot_chunks.md) | 读和逻辑上的行解耦，用一次性的小 block 铺满 GPU | memory | technique | — | load-loop | yes | mixed | limited |
 | [cuda-cpp/ldg_issue_order_pin](cuda-cpp/ldg_issue_order_pin.md) | 把第一批 `LDG` 全部钉在第一个浮点消费者之前（依赖令牌 / 单趟循环） | memory | technique | — | load-sink | yes | static | limited |
 | [cuda-cpp/ldg_issue_pin_structural_fence](cuda-cpp/ldg_issue_pin_structural_fence.md) | 全局读直接喂 `mma.sync` 时用结构性栅栏钉住 `LDG`；稳态批次先量提前量，别硬钉 | compute, memory | technique | — | load-sink, reg-pressure, spill | idea-only | mixed | untested |
 | [cuda-cpp/ldg_prologue_mov_cctl](cuda-cpp/ldg_prologue_mov_cctl.md) | 越界行用地址钳位代替「谓词读 + 清零」，去掉读之前的一串清零指令 | memory | technique | — | load-sink | idea-only | static | untested |
+| [cuda-cpp/load_cache_hint_dirty_l2](cuda-cpp/load_cache_hint_dirty_l2.md) | 读用 `ld.global.L1::no_allocate`，避开脏 L2 的回写 | memory | technique | — | load-loop | yes | gain | confirmed |
 | [cuda-cpp/mbarrier_ring_rolled_loop](cuda-cpp/mbarrier_ring_rolled_loop.md) | S 槽 mbarrier 环的生产者/消费者循环——保持滚动（`#pragma unroll 1` + 运行时 stage/phase）还是让编译器展开 | compute | technique | async-pipeline | branch-loop, slow-math, sync-stall | yes | mixed | untested |
 | [cuda-cpp/mbarrier_ring_unrolled_const_addr](cuda-cpp/mbarrier_ring_unrolled_const_addr.md) | 把 S 槽 mbarrier 环的生产者按 S 手工展开，stage 变编译期常量，barrier/槽地址折成「基址+立即数」 | compute | diagnostic | async-pipeline | branch-loop, sync-stall | partial | neutral | untested |
 | [cuda-cpp/mbarrier_try_wait_fastpath_layout](cuda-cpp/mbarrier_try_wait_fastpath_layout.md) | 识别 ptxas 给 mbarrier 等待的重试块选的三种布局，并说明不必手写「快路径」 | compute | diagnostic | async-pipeline | sync-stall | yes | neutral | untested |
@@ -183,6 +189,7 @@
 | [cuda-cpp/elect_one](cuda-cpp/elect_one.md) | 用 `elect.sync` 选出唯一线程去发「每 CTA / 每 warp 只能发一次」的指令 | compute | technique | — | sync-stall | yes | static | untested |
 | [cuda-cpp/ldg_issue_pin_structural_fence](cuda-cpp/ldg_issue_pin_structural_fence.md) | 全局读直接喂 `mma.sync` 时用结构性栅栏钉住 `LDG`；稳态批次先量提前量，别硬钉 | compute, memory | technique | — | load-sink, reg-pressure, spill | idea-only | mixed | untested |
 | [cuda-cpp/ldg_prologue_mov_cctl](cuda-cpp/ldg_prologue_mov_cctl.md) | 越界行用地址钳位代替「谓词读 + 清零」，去掉读之前的一串清零指令 | memory | technique | — | load-sink | idea-only | static | untested |
+| [cuda-cpp/load_cache_hint_dirty_l2](cuda-cpp/load_cache_hint_dirty_l2.md) | 读用 `ld.global.L1::no_allocate`，避开脏 L2 的回写 | memory | technique | — | load-loop | yes | gain | confirmed |
 | [cuda-cpp/mbarrier_ring_rolled_loop](cuda-cpp/mbarrier_ring_rolled_loop.md) | S 槽 mbarrier 环的生产者/消费者循环——保持滚动（`#pragma unroll 1` + 运行时 stage/phase）还是让编译器展开 | compute | technique | async-pipeline | branch-loop, slow-math, sync-stall | yes | mixed | untested |
 | [cuda-cpp/mbarrier_ring_unrolled_const_addr](cuda-cpp/mbarrier_ring_unrolled_const_addr.md) | 把 S 槽 mbarrier 环的生产者按 S 手工展开，stage 变编译期常量，barrier/槽地址折成「基址+立即数」 | compute | diagnostic | async-pipeline | branch-loop, sync-stall | partial | neutral | untested |
 | [cuda-cpp/mbarrier_try_wait_fastpath_layout](cuda-cpp/mbarrier_try_wait_fastpath_layout.md) | 识别 ptxas 给 mbarrier 等待的重试块选的三种布局，并说明不必手写「快路径」 | compute | diagnostic | async-pipeline | sync-stall | yes | neutral | untested |
@@ -270,10 +277,12 @@
 | [cuda-cpp/cp_async_bulk_s2s_cluster_exchange](cuda-cpp/cp_async_bulk_s2s_cluster_exchange.md) | 把一段 smem 用 bulk 异步拷贝整体搬进 cluster 内另一个 CTA 的 smem（对端 mbarrier 记账） | compute | technique | async-pipeline, cluster | smem-conflict, sync-stall | yes | static | untested |
 | [cuda-cpp/cta_pair_consumer_peek](cuda-cpp/cta_pair_consumer_peek.md) | `mbarrier.try_wait` 式的非阻塞 peek 只在「后面确实还有一次等待」时才发 | compute | technique | cluster | sync-stall | partial | gain | untested |
 | [cuda-cpp/elect_one](cuda-cpp/elect_one.md) | 用 `elect.sync` 选出唯一线程去发「每 CTA / 每 warp 只能发一次」的指令 | compute | technique | — | sync-stall | yes | static | untested |
+| [cuda-cpp/fill_gpu_one_shot_chunks](cuda-cpp/fill_gpu_one_shot_chunks.md) | 读和逻辑上的行解耦，用一次性的小 block 铺满 GPU | memory | technique | — | load-loop | yes | mixed | limited |
 | [cuda-cpp/launch_identity_stamp](cuda-cpp/launch_identity_stamp.md) | 让 kernel 自己报告「跑的是哪个模板实例、以什么配置 launch 的」 | overhead | method | — | — | yes | static | untested |
 | [cuda-cpp/ldg_issue_order_pin](cuda-cpp/ldg_issue_order_pin.md) | 把第一批 `LDG` 全部钉在第一个浮点消费者之前（依赖令牌 / 单趟循环） | memory | technique | — | load-sink | yes | static | limited |
 | [cuda-cpp/ldg_issue_pin_structural_fence](cuda-cpp/ldg_issue_pin_structural_fence.md) | 全局读直接喂 `mma.sync` 时用结构性栅栏钉住 `LDG`；稳态批次先量提前量，别硬钉 | compute, memory | technique | — | load-sink, reg-pressure, spill | idea-only | mixed | untested |
 | [cuda-cpp/ldg_prologue_mov_cctl](cuda-cpp/ldg_prologue_mov_cctl.md) | 越界行用地址钳位代替「谓词读 + 清零」，去掉读之前的一串清零指令 | memory | technique | — | load-sink | idea-only | static | untested |
+| [cuda-cpp/load_cache_hint_dirty_l2](cuda-cpp/load_cache_hint_dirty_l2.md) | 读用 `ld.global.L1::no_allocate`，避开脏 L2 的回写 | memory | technique | — | load-loop | yes | gain | confirmed |
 | [cuda-cpp/mbarrier_helpers](cuda-cpp/mbarrier_helpers.md) | 其它技巧页里用到的 mbarrier / bulk copy 辅助函数的定义 | any | helper | — | — | yes | static | untested |
 | [cuda-cpp/mbarrier_ring_rolled_loop](cuda-cpp/mbarrier_ring_rolled_loop.md) | S 槽 mbarrier 环的生产者/消费者循环——保持滚动（`#pragma unroll 1` + 运行时 stage/phase）还是让编译器展开 | compute | technique | async-pipeline | branch-loop, slow-math, sync-stall | yes | mixed | untested |
 | [cuda-cpp/mbarrier_ring_unrolled_const_addr](cuda-cpp/mbarrier_ring_unrolled_const_addr.md) | 把 S 槽 mbarrier 环的生产者按 S 手工展开，stage 变编译期常量，barrier/槽地址折成「基址+立即数」 | compute | diagnostic | async-pipeline | branch-loop, sync-stall | partial | neutral | untested |
