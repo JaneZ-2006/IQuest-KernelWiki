@@ -1,7 +1,7 @@
 <!-- kind: constraint; trust: rule; scope: 计分、计时口径、提交限制、允许与禁止的做法（要点，全文见 rules/） -->
 # 初赛规则与 FAQ 要点
 
-要点按 2026-11-27 的 FAQ（1–78 条）更新。全文：[赛制 + FAQ 1–36 原文](rules/rules-and-faq-1-36.md)、[FAQ 1–78 逐条](rules/faq-1-78-2026-11-27.md)。
+要点按 2026-11-27 的 FAQ（1–78 条）更新。全文：[赛制与初赛规则原文](rules/rules.md)、[FAQ 1–78 逐条](rules/faq-1-78-2026-11-27.md)。
 两者冲突时以较新的逐条版为准；官方原文见 [FAQ](https://l4x826wg3c.feishu.cn/wiki/Jk1nwWk7Pij1vNkO8FCcYVCKnog) · [赛制](https://l4x826wg3c.feishu.cn/wiki/M9BFwcYVgiTF34k9eiTckLAcngT)。
 
 ## 赛程与提交
