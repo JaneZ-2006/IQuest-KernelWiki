@@ -310,4 +310,3 @@
 | [cute-dsl/tri_forward_subst_shfl](cute-dsl/tri_forward_subst_shfl.md) | 小三角块的串行前代——每 lane 用 `LDS.128` 常驻自己那一行，`SHFL.IDX` 广播打包字，依赖链上只剩 FFMA/FSEL | compute, memory | diagnostic | — | load-sink, slow-math, smem-conflict | yes | neutral | untested |
 | [cute-dsl/uniform_reg_budget](cute-dsl/uniform_reg_budget.md) | 把地址/簿记这类 warp 内不变的整数量留在 uniform 寄存器（`UR*`）里，不占每线程寄存器配额 | compute | technique | — | reg-pressure, spill | yes | static | untested |
 | [cute-dsl/warp_specialization](cute-dsl/warp_specialization.md) | producer/consumer warpgroup 分工，用 `setmaxnreg` 在 CTA 内挪寄存器预算 | compute | diagnostic | tensor-core | reg-pressure, spill | sm_90a | neutral | untested |
-

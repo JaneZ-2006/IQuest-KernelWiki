@@ -29,10 +29,11 @@
 | 方案 | 条件 | 状态 |
 | --- | --- | --- |
 | 算法上合并成单遍 | 第二阶段不依赖全局结果 | 首选 |
-| 单次 launch 加自旋屏障 | grid 不超过可驻留容量，留超时和回退 | 评测机实测比两次 launch 快 5–25%；超过驻留容量会死锁 |
-| PDL：第二个 kernel 用 `cudaLaunchKernelEx` 加 `cudaLaunchAttributeProgrammaticStreamSerialization` | 第二个 kernel 入口有 `griddepcontrol.wait` | 上游在 B200 上每对 kernel 7.99 → 5.54 µs；评测机上未测 |
+| cooperative launch + `grid.sync()` | 用 `cudaOccupancyMaxActiveBlocksPerMultiprocessor` 按实际 kernel 求驻留数，grid ≤ 驻留数 × SM 数，检查启动返回值 | 正式提交可用的单 launch 全局同步；评测机上的启动开销未测 |
+| PDL：第二个 kernel 用 `cudaLaunchKernelEx` 加 `cudaLaunchAttributeProgrammaticStreamSerialization` | 第一个 kernel 里 `griddepcontrol.launch_dependents`，第二个入口 `griddepcontrol.wait` | 评测机实测：triplet-margin 256×16384 22.0 → 19.1 µs（比 kernel 内最后一个 block 汇总快）；上游 B200 上每对 kernel 7.99 → 5.54 µs |
+| ~~普通 launch 加自旋屏障~~ | — | **不能用于正式提交**：普通 launch 不保证 block 同时驻留，可能死锁，超时退出会留下不完整结果。模拟赛里比两次 launch 快 5–25%，只作实验记录 |
 
-驻留容量由寄存器数决定，对照表见 [H20 规格](../h20.md)，自旋屏障的细节见 [归约](reduction.md)，PDL 的写法见 [SM90 机制速查](../sm90-mechanisms.md)。
+驻留数的估算见 [H20 规格](../h20.md)（寄存器只是约束之一，以 occupancy API 的结果为准），两种正式做法的细节见 [归约](reduction.md)，PDL 的写法见 [SM90 机制速查](../sm90-mechanisms.md)。
 
 ## 接口陷阱
 

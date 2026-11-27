@@ -17,14 +17,21 @@
 
 朴素写法是两个 kernel：第一个求全局统计量，第二个归一化。两次 launch 之间有数 µs 空隙，逐用例计分时小用例吃满这段开销。
 
-评测机上实测有效的做法是单次 launch 加 kernel 内自旋屏障：每个 block 把局部结果原子累加到全局，计数到齐后所有 block 继续做第二遍。模拟赛的 edge-detect 和 frobenius-norm 上，融合比两次 launch 快 5–25%。
+**正式提交的做法（二选一）：**
+- **分阶段 kernel。** 第一个 kernel 只存部分结果，第二个 kernel 做全局步骤；用 PDL（`cudaLaunchKernelEx` 加
+  `cudaLaunchAttributeProgrammaticStreamSerialization`，第一个 kernel 里 `griddepcontrol.launch_dependents`、第二个入口 `griddepcontrol.wait`）
+  把第二个 kernel 的启动藏到第一个的执行里。评测机实测：triplet-margin 256×16384 的「拆行 + PDL 求均值」比 kernel 内「最后一个 block 汇总」快，22.0 → 19.1 µs。
+- **cooperative launch。** 需要 kernel 内全局同步时，用 `cudaLaunchCooperativeKernel`（或 `cudaLaunchKernelEx` 加 cooperative 属性）启动，
+  在 kernel 里用 `cooperative_groups::this_grid().sync()`。启动前用 `cudaOccupancyMaxActiveBlocksPerMultiprocessor` 按**实际 kernel**（寄存器、共享内存、block 大小一起算）
+  求每 SM 驻留数，grid 不超过 `驻留数 × SM 数`，并检查启动的返回值；放不下时 launch 直接报错，而不是死锁。
 
-这个做法的硬约束：
-- **grid 必须同时驻留。** 等待中的 block 不退出，超出驻留容量的 block 永远得不到执行，结果是死锁。上限是 `78 × 每 SM 驻留 block 数`，驻留数由寄存器决定：每线程 ≤32 个寄存器时每 SM 2048 线程，57–64 个时只有 1024 线程。
-- **一定要留自旋超时和正确的回退路径。** 模拟赛上有一次 WRONG_ANSWER 就是 grid 超过驻留容量造成的。
-- **寄存器是瓶颈。** edge-detect 融合后的 kernel 在 sm_90 下是 61 个寄存器，每 SM 只能驻留 1024 线程；frobenius-norm 的正好 32 个，可以用 `block 1024 × grid 156`。先用 `cuobjdump -res-usage` 看寄存器数，再定 grid。
+**不要用普通 launch 加自旋屏障。** 普通 grid 的 block 可以按任意顺序、并行或串行执行（[CUDA 编程模型](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html)），
+即使按寄存器算下来放得下，也不保证所有 block 同时驻留：等待中的 block 占着 SM，没被调度的 block 永远执行不到，就会死锁；靠超时退出只会留下不完整的结果。
+寄存器数也不是驻留数的唯一约束（还有共享内存、block 数上限）。grid 级同步按 [Cooperative Groups](https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/cooperative-groups.html#large-scale-groups) 用 cooperative launch。
 
-未在评测机上试过的替代方案是 PDL（`griddepcontrol`）：第二个 kernel 在第一个收尾时就开始调度，不需要自旋，也没有驻留上限。评测机按 `sm_90a` 编译，指令可用。见 [SM90 机制速查](../sm90-mechanisms.md)。
+*模拟赛实验记录（不能直接用于正式提交）：* edge-detect 和 frobenius-norm 曾用「普通 launch + 自旋屏障 + 超时」把两次 launch 融合成一次，快 5–25%；
+其中一次 WRONG_ANSWER 就是 grid 超过驻留容量造成的。edge-detect 融合后的 kernel 是 61 个寄存器（每 SM 只驻留 1024 线程），frobenius-norm 是 32 个
+（`block 1024 × grid 156`）。改成 cooperative launch 后性能是否保持，没有在评测机上测过。
 
 第二遍重读输入的代价取决于它是否还在 L2 里（H20 的 L2 是 60 MiB）。公开题库里 frobenius-norm 的四个用例是 2、16、67、134 MB，edge-detect 是 3 到 64 MB：小用例第一遍读进来的数据第二遍可以命中 L2，大用例第二遍是又一次完整的显存读，这时「输入只读一遍」的写法（第一遍把数据留在 shared memory 或寄存器里能留多少留多少）才有差别。评测每次迭代前会冲刷 L2，所以第一遍总是冷的。
 

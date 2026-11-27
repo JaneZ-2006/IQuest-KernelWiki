@@ -65,4 +65,3 @@
 | any | 0 | 0 | 0 | 3 |
 
 评测机探针已有结论的技巧页：[cuda-cpp/fill_gpu_one_shot_chunks](techniques/cuda-cpp/fill_gpu_one_shot_chunks.md)（limited）、[cuda-cpp/ldg_issue_order_pin](techniques/cuda-cpp/ldg_issue_order_pin.md)（limited）、[cuda-cpp/load_cache_hint_dirty_l2](techniques/cuda-cpp/load_cache_hint_dirty_l2.md)（confirmed）、[cuda-cpp/pdl_griddepcontrol_launch](techniques/cuda-cpp/pdl_griddepcontrol_launch.md)（limited）。
-
