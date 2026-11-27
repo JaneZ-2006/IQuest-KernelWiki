@@ -1,8 +1,8 @@
 <!-- kind: constraint; trust: rule; scope: 计分、计时口径、提交限制、允许与禁止的做法（要点，全文见 rules/） -->
 # 初赛规则与 FAQ 要点
 
-要点按 2026-11-27 的 FAQ（1–78 条）更新。全文：[赛制 + FAQ 1–36 原文](rules/rules-and-faq-1-36.md)、[FAQ 1–78 摘要](rules/faq-digest-2026-11-27.md)。
-两者冲突时以较新的摘要为准；官方原文见 [FAQ](https://l4x826wg3c.feishu.cn/wiki/Jk1nwWk7Pij1vNkO8FCcYVCKnog) · [赛制](https://l4x826wg3c.feishu.cn/wiki/M9BFwcYVgiTF34k9eiTckLAcngT)。
+要点按 2026-11-27 的 FAQ（1–78 条）更新。全文：[赛制 + FAQ 1–36 原文](rules/rules-and-faq-1-36.md)、[FAQ 1–78 逐条](rules/faq-1-78-2026-11-27.md)。
+两者冲突时以较新的逐条版为准；官方原文见 [FAQ](https://l4x826wg3c.feishu.cn/wiki/Jk1nwWk7Pij1vNkO8FCcYVCKnog) · [赛制](https://l4x826wg3c.feishu.cn/wiki/M9BFwcYVgiTF34k9eiTckLAcngT)。
 
 ## 赛程与提交
 
@@ -45,4 +45,9 @@
   `cstdlib` `cstring` `functional` `initializer_list` `limits` `numeric` `tuple` `type_traits` `utility` `vector`。不在名单内：`math_constants.h`（用 `INFINITY`）、`cublasLt.h`。
   **注意**：`<vector>` 在名单里，但模拟赛中带 `<vector>` 的提交被拒过，没有重新确认前不要用。Python 导入：Triton 可用 `triton numpy math typing functools itertools
   collections operator dataclasses enum`，CuTe DSL 另加 `cutlass`（实测还不能用 `getattr` / `hasattr`）。
+- **hack 的定义（FAQ 49）**：取得预存答案后直接返回、跳过题目所需计算、绕过正常评测流程。代码在赛后检查（FAQ 50–51），初赛、决赛都复核。
+- **不能用此前输入的统计量预测当前计算（FAQ 61）**：只允许缓存与输入数据无关的信息。
+- **容限（FAQ 69–70）**：先算高精度参考、转成规定输出类型，再按数值范围、舍入和量化误差定比较方式与容限；另有必须严格满足的条件。随题面公布。
+- **性能用例与正确性用例（FAQ 63、71）**：题面列出性能用例的规模，数值评测时随机生成；另有不公开的正确性用例。
+- 缓存提示（FAQ 75–76）：明确允许 `createpolicy` / `evict_last` 等提示；FAQ 76 的提问者报告 triplet-margin 把 `__ldg` 改成 `__ldcs` 后 74.4 → 67.3 µs（与我们的读提示结论一致），主办方认可这是常规优化。
 - 允许用 AI；无需交聊天记录或公开源码，晋级队伍要配合审核计分代码和第三方来源。初步成绩公布后有 24 小时申诉期。
