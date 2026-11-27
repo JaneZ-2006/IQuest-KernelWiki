@@ -1,16 +1,28 @@
-<!-- kind: constraint; trust: rule; scope: 计分、计时口径、提交限制 -->
-# 初赛规则与 FAQ 摘要
+<!-- kind: constraint; trust: rule; scope: 计分、计时口径、提交限制、允许与禁止的做法（要点，全文见 rules/） -->
+# 初赛规则与 FAQ 要点
 
-## 平台与提交
+要点按 2026-11-27 的 FAQ（1–78 条）更新。全文：[赛制 + FAQ 1–36 原文](rules/rules-and-faq-1-36.md)、[FAQ 1–78 摘要](rules/faq-digest-2026-11-27.md)。
+两者冲突时以较新的摘要为准；官方原文见 [FAQ](https://l4x826wg3c.feishu.cn/wiki/Jk1nwWk7Pij1vNkO8FCcYVCKnog) · [赛制](https://l4x826wg3c.feishu.cn/wiki/M9BFwcYVgiTF34k9eiTckLAcngT)。
 
-- 线上初赛有五道单算子优化题，允许 AI 辅助。环境为 H20 96 GB HBM3，平台支持 CUDA C++、Triton 和 CuTe DSL，FAQ 确认后者用 CUTLASS 4.3.5 镜像。以编辑器生成的接口和正式题面为准。 [赛制 §2–3](https://l4x826wg3c.feishu.cn/wiki/M9BFwcYVgiTF34k9eiTckLAcngT?from=from_copylink) · [FAQ 28、32](https://l4x826wg3c.feishu.cn/wiki/Jk1nwWk7Pij1vNkO8FCcYVCKnog?from=from_copylink)
-- Run 检查样例。Submit 跑完整正确性与性能测试，队长账号只有一个共享评测名额。FAQ 说明平台通过网页提交。 [赛制 §3.1–3.2](https://l4x826wg3c.feishu.cn/wiki/M9BFwcYVgiTF34k9eiTckLAcngT?from=from_copylink) · [FAQ 35](https://l4x826wg3c.feishu.cn/wiki/Jk1nwWk7Pij1vNkO8FCcYVCKnog?from=from_copylink)
-- 排序和 Top-k 需自行实现。规则列出的禁用项包括 `tl.sort`、`tl.topk`、`torch.sort`、`torch.topk`、Thrust、`std::sort`、`std::stable_sort`、`qsort`。Python 提交不得用 PyTorch 算子代算，Triton 也不得用 CuPy 代算。源码复用适用原许可与正式题目的依赖、接口及融合约束。 [赛制 §2–3.3](https://l4x826wg3c.feishu.cn/wiki/M9BFwcYVgiTF34k9eiTckLAcngT?from=from_copylink)
+## 赛程与提交
 
-## 计时和得分
+- 正式初赛 11 月 29 日（周日）10:00–18:00，五道题。18:00 前服务器成功接收的 Submit 截止后评完也计分。
+- **Submit 上限 100 次，五题合计**；进入评测队列即计次，编译错误、运行错误也算。Run 只跑样例、不计次。
+- 队长的一个 GitHub 账号，同时只有一个评测名额（Run、Submit 和排队中的任务共用），平台暂不支持中止。只有网页提交入口。
+- 评测 GPU：独占单张 H20 96 GB HBM3。工具链 CUDA 13.0、CUDA C++、Triton 3.4.0、CuTe DSL 4.3.5。不开放 Profile，也不提供调试 GPU。
 
-- FAQ 的 Total GPU time 口径为预热后按形状串行测 100 次，取各形状中位数后求和。计入清零与 kernel 之间的间隙，分配的计时影响取决于同步。计分使用逐用例运行时间。每次测量会随机化输入，自定义 CUDA stream 属于 FAQ 不推荐用法。 [FAQ 28、30](https://l4x826wg3c.feishu.cn/wiki/Jk1nwWk7Pij1vNkO8FCcYVCKnog?from=from_copylink) · [赛制 §3.4–3.5](https://l4x826wg3c.feishu.cn/wiki/M9BFwcYVgiTF34k9eiTckLAcngT?from=from_copylink)
-- 每道题对各用例的 `min(T_ref / T_sol, 1.5)` 取平均，再乘该题基础分，保留四位小数。优化时关注尚未达到 1.5 倍上限的用例。只有通过完整正确性检查的提交计分，各题取最高有效成绩。 [赛制 §3.4–3.6](https://l4x826wg3c.feishu.cn/wiki/M9BFwcYVgiTF34k9eiTckLAcngT?from=from_copylink)
+## 计时（FAQ 42、19、28）
+
+- 每个性能用例预热后串行测 **100 次取中位数**。每次的顺序：**刷新输入（新随机数据）→ 预填输出 → 写入式清理 L2（留下脏行，FAQ 78 称有意如此）→ CUDA Event 计时**。
+  所以计时开始时输入、输出都是冷的，L2 里全是脏行。
+- 计时区间是一次 `solution()` 调用的 device 侧 Event 跨度：它发起的所有 GPU 工作都算（kernel、索引 / 元数据处理、临时缓冲初始化、写回输出），
+  调用内的同步让 GPU 在区间内等待也算。排队、编译、预热、评测器的输入刷新 / 输出预分配 / L2 清理 / 正确性验证不计时。
+- 不推荐自定义 CUDA stream。
+
+## 计分（FAQ 77、赛制 3.4–3.6）
+
+- `Score = round((S/n) × Σ_j min(1.5, B_j / R_j), 4)`：每个用例单独算加速比、封顶 1.5、等权。网站上按总耗时算的公式已过时。
+- 每题取最高**有效**提交；五题相加。基础分三题 1000、两题 1500，满分 9000。前 16 名晋级，同分按首次达到该分的提交的服务器接收时间排序。
 
 | 题名 | 基础分 | 单题上限 |
 | --- | ---: | ---: |
@@ -20,4 +32,17 @@
 | ISA indexer | 1500 | 2250 |
 | FP8 MoE | 1500 | 2250 |
 
-题名与分组来自赛制 §3.1。输入输出、测试形状、数学变体和开赛时冻结的基线见平台正式题面。 [赛制 §3.1、§3.4](https://l4x826wg3c.feishu.cn/wiki/M9BFwcYVgiTF34k9eiTckLAcngT?from=from_copylink)
+## 允许与禁止
+
+- **允许**：按 shape 选 kernel / 分块 / 调度（每条路径都要基于当次输入计算）；内联 PTX（`asm volatile`、Triton `tl.inline_asm_elementwise`、CuTe DSL 内联 PTX）；
+  **L2 cache hint、持久化 L2 预留、访问策略窗口**（FAQ 75 / 78，评测器目前不清持久化 L2）；跨调用复用 workspace 存储和与输入数据无关的信息。
+- **禁止**：跨调用复用输出或由输入内容派生的结果；预存答案、绕过或篡改评测；Thrust、`std::sort`、`std::stable_sort`、`qsort`、`tl.sort`、`tl.topk`
+  （正则检查，注释里出现也算）；Python 提交用 PyTorch 算子代算、Triton 提交用 CuPy 代算；原则上不能直接用 cuBLAS 实现赛题（虽然编译时链接了 `-lcublas`）。
+- 编译命令（FAQ 67）：`nvcc -std=c++20 -O2 -Xcompiler -fPIC -arch=compute_90a -code=sm_90a -shared -o evaluation.so solution.cu -lcublas`，没有 `--use_fast_math`。
+- 允许的头文件（FAQ 74）：CUDA `cuda.h` `cuda_runtime.h` `cuda_runtime_api.h` `cuda_fp16.h` `cuda_bf16.h` `cuda_fp8.h` `cuda_pipeline.h` `cooperative_groups.h`
+  `cublas_v2.h` `device_launch_parameters.h` `mma.h` `vector_types.h` `vector_functions.h`；C 标准库 `stdint.h` `stddef.h` `stdlib.h` `stdio.h` `string.h` `math.h`
+  `limits.h` `float.h` `assert.h` `inttypes.h` `stdbool.h`；C++ `algorithm` `array` `bit` `cassert` `cfloat` `cinttypes` `climits` `cmath` `cstddef` `cstdint` `cstdio`
+  `cstdlib` `cstring` `functional` `initializer_list` `limits` `numeric` `tuple` `type_traits` `utility` `vector`。不在名单内：`math_constants.h`（用 `INFINITY`）、`cublasLt.h`。
+  **注意**：`<vector>` 在名单里，但模拟赛中带 `<vector>` 的提交被拒过，没有重新确认前不要用。Python 导入：Triton 可用 `triton numpy math typing functools itertools
+  collections operator dataclasses enum`，CuTe DSL 另加 `cutlass`（实测还不能用 `getattr` / `hasattr`）。
+- 允许用 AI；无需交聊天记录或公开源码，晋级队伍要配合审核计分代码和第三方来源。初步成绩公布后有 24 小时申诉期。

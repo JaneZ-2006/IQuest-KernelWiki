@@ -6,7 +6,7 @@
 
 | 页面 | 用途 | 内容 |
 | --- | --- | --- |
-| [competition](competition.md) | constraint | 计分、计时口径、提交限制 |
+| [competition](competition.md) | constraint | 计分、计时口径、提交限制、允许与禁止的做法（要点，全文见 rules/） |
 
 ## 评测机 H20 实测
 
@@ -54,14 +54,14 @@
 
 ## 技巧页（上游证据，H20 未验证，除非「H20」一列另有说明）
 
-共 99 页，逐页的分类见 [技巧页索引](techniques/index.md)。按瓶颈类型和角色的数量：
+共 101 页，逐页的分类见 [技巧页索引](techniques/index.md)。按瓶颈类型和角色的数量：
 
 | 瓶颈类型 | technique | starter | diagnostic | method |
 | --- | --- | --- | --- | --- |
 | overhead | 4 | 0 | 0 | 1 |
-| memory | 14 | 1 | 4 | 0 |
+| memory | 16 | 1 | 4 | 0 |
 | compute | 64 | 5 | 15 | 2 |
 | any | 0 | 0 | 0 | 3 |
 
-评测机探针已有结论的技巧页：[cuda-cpp/ldg_issue_order_pin](techniques/cuda-cpp/ldg_issue_order_pin.md)（limited）、[cuda-cpp/pdl_griddepcontrol_launch](techniques/cuda-cpp/pdl_griddepcontrol_launch.md)（limited）。
+评测机探针已有结论的技巧页：[cuda-cpp/fill_gpu_one_shot_chunks](techniques/cuda-cpp/fill_gpu_one_shot_chunks.md)（limited）、[cuda-cpp/ldg_issue_order_pin](techniques/cuda-cpp/ldg_issue_order_pin.md)（limited）、[cuda-cpp/load_cache_hint_dirty_l2](techniques/cuda-cpp/load_cache_hint_dirty_l2.md)（confirmed）、[cuda-cpp/pdl_griddepcontrol_launch](techniques/cuda-cpp/pdl_griddepcontrol_launch.md)（limited）。
 
