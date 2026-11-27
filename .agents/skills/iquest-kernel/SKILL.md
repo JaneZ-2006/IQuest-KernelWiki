@@ -5,7 +5,7 @@ description: 为 IQuest Kernel Competition 查找 NVIDIA H20 上的 CUDA C++、T
 
 # IQuest Kernel
 
-先从比赛题面和 harness 获取算子语义、shape、dtype、stride、误差要求和提交接口。按题名只读相关页面，需要判断资源或计时口径时再打开对应参考。
+处理正式比赛任务时，先读 [赛制与 FAQ](references/competition.md)，再从正式题面和 harness 获取算子语义、shape、dtype、stride、误差要求和提交接口。写实现前核对允许的语言、依赖、指令和跨调用复用范围。选择优化和提交时按官方计时与提交额度处理。
 
 | 题名 / 搜索词 | 参考页 |
 | --- | --- |
@@ -16,7 +16,6 @@ description: 为 IQuest Kernel Competition 查找 NVIDIA H20 上的 CUDA C++、T
 | FP8 MoE / routing / quantization / grouped GEMM | [FP8 MoE](references/fp8-moe.md) |
 
 - 查显存带宽、L2、occupancy、SM90 和 TMA/WGMMA 时读 [H20 规格](references/h20.md)。
-- 查计时、得分、工具链与提交限制时读 [初赛规则与 FAQ 摘要](references/competition.md)。
 
 需要已有实现、PR 改动或测量记录时，跟随算子页末尾的「优化案例」。先比对上游的 shape、精度、硬件和软件版本，再选一条适合当前瓶颈的做法。
 
