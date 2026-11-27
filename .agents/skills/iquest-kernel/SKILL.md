@@ -5,7 +5,7 @@ description: 为 IQuest Kernel Competition 查找 NVIDIA H20 上的 CUDA C++、T
 
 # IQuest Kernel
 
-先从比赛题面和 harness 获取算子语义、shape、dtype、stride、误差要求和提交接口。按题名只读相关页面，需要判断资源或计时口径时再打开对应参考。
+处理正式比赛任务时，先读 [赛制与 FAQ](references/competition.md)，再从正式题面和 harness 获取算子语义、shape、dtype、stride、误差要求和提交接口。写实现前核对允许的语言、依赖、指令和跨调用复用范围。按官方计时口径做基准测试。只有候选版本通过正确性验证，且在比赛时可用的 H20 上同口径实测快于当前基线，才进行正式 Submit。
 
 | 题名 / 搜索词 | 参考页 |
 | --- | --- |
@@ -17,7 +17,8 @@ description: 为 IQuest Kernel Competition 查找 NVIDIA H20 上的 CUDA C++、T
 
 - 查显存带宽、L2、occupancy、SM90 和 TMA/WGMMA 时读 [H20 规格](references/h20.md)。
 - 要评测机上**实测**的数（带宽上限、launch / D2H 开销、warp load 连续性、block 大小与 barrier、逐元素函数代价、读两遍的代价、L2 冷热）时读 [H20 评测机实测](references/h20-probe.md)。
-- 查计时、得分、工具链与提交限制时读 [初赛规则与 FAQ 摘要](references/competition.md)。
+- 规则原文：[赛制与初赛规则](references/rules/rules.md)、[FAQ 1–78 逐条](references/rules/faq-1-78-2026-11-27.md)（没有网络时读这两页；要点和队内实测补充在 [赛制与 FAQ](references/competition.md)）。
+- 选优化手段时先过一遍 [评测机实测的技巧清单](references/tricks.md)（访存 / 固定开销与收尾 / 计算三类，每条带平台实测数字）。
 - 从 SASS 症状找做法（launch 间隙、load 下沉、spill、掩码、gather、FP8 量化、原子累加），以及哪些指令在 SM90 或默认编译目标下不可用，读 [SM90 机制速查](references/sm90-mechanisms.md)。
 
 正式题以外的算子（模拟赛题库、通用做法）按类别读：

@@ -6,7 +6,7 @@
 
 | 页面 | 用途 | 内容 |
 | --- | --- | --- |
-| [competition](competition.md) | constraint | 计分、计时口径、提交限制、允许与禁止的做法（要点，全文见 rules/） |
+| [competition](competition.md) | constraint | 赛制与 FAQ 1–78 要点（计分、计时与 L2、白名单、提交额度、shape 特化）+ 队内实测补充；原文见 rules/ |
 
 ## 评测机 H20 实测
 
@@ -14,6 +14,7 @@
 | --- | --- | --- |
 | [h20-probe](h20-probe.md) | measurement | 评测机上实测的带宽上限、固定开销、同步与逐元素函数代价 |
 | [general/fixed-overhead](general/fixed-overhead.md) | method | 小用例的固定开销清单与测量方法 |
+| [tricks](tricks.md) | method | 评测机 H20 上实测过的优化技巧清单（访存 M1–M7、固定开销与收尾 O1–O5、计算 C1–C6），每条带平台实测数字和代码位置 |
 
 ## 实测与估算混合（页内逐条标注）
 
